@@ -1,0 +1,147 @@
+{
+  "fileLocation": "data/lesson-blocks/introduction-to-wine/intro-course-great-producers.json",
+  "lessonSlug": "intro-course-great-producers",
+  "summary": "Six estates that set the benchmark for their regions, from Burgundy and Bordeaux to Rioja, Montalcino, and Napa Valley.",
+  "flashCards": {
+    "afterSection": 3,
+    "eyebrow": "Flash cards",
+    "title": "Six producers to know",
+    "intro": "Tap a producer. One card each, in the words of this lesson.",
+    "chooseLabel": "Choose a producer",
+    "cards": [
+      {
+        "name": "Domaine de la Romanée-Conti",
+        "tag": "Burgundy · Pinot Noir and Chardonnay",
+        "text": "Grand Cru vineyards, including Romanée-Conti and La Tâche. Biodynamic farming and minimal intervention. Romanée-Conti itself yields fewer than 6,000 bottles a year.",
+        "notes": [
+          "Red fruit",
+          "Earth",
+          "Spice",
+          "Floral"
+        ]
+      },
+      {
+        "name": "Château Lafite Rothschild",
+        "tag": "Pauillac, Bordeaux · Cabernet Sauvignon blends",
+        "text": "A First Growth on the Left Bank, consistent across vintages, even in challenging years.",
+        "notes": [
+          "Cassis",
+          "Cedar",
+          "Graphite",
+          "Tobacco"
+        ]
+      },
+      {
+        "name": "López de Heredia",
+        "tag": "Rioja · Viña Tondonia",
+        "text": "Aged in American oak far longer than the rules require. Gran Reservas are released only when ready, sometimes decades after harvest.",
+        "notes": [
+          "Dried red fruit",
+          "Leather",
+          "Tobacco",
+          "Vanilla"
+        ]
+      },
+      {
+        "name": "Biondi-Santi",
+        "tag": "Montalcino, Tuscany · Sangiovese",
+        "text": "Established Brunello di Montalcino as its own style in the late 19th century. The wines need years to soften.",
+        "notes": [
+          "Cherry",
+          "Earth",
+          "Leather",
+          "Herbal"
+        ]
+      },
+      {
+        "name": "Screaming Eagle",
+        "tag": "Oakville, Napa Valley · Cabernet Sauvignon",
+        "text": "Fewer than 1,000 cases a year, sold through a mailing list.",
+        "notes": [
+          "Black fruit",
+          "Chocolate",
+          "Spice"
+        ]
+      },
+      {
+        "name": "Harlan Estate",
+        "tag": "Oakville, Napa Valley · Bordeaux-style blends",
+        "text": "Steep hillside vineyards and strict selection, for wines that improve for decades.",
+        "notes": [
+          "Blackberry",
+          "Cassis",
+          "Dark chocolate",
+          "Graphite"
+        ]
+      }
+    ]
+  },
+  "scenario": {
+    "eyebrow": "Your call",
+    "title": "Put it to work",
+    "intro": "Reading builds knowledge. Choosing builds judgment.",
+    "prompt": "A guest tells you: “I would love to try Lafite, but not at that price tonight.” Which bottle do you suggest?",
+    "choices": [
+      {
+        "text": "Carruades de Lafite",
+        "correct": true,
+        "feedback": "Carruades de Lafite is the château's second wine, a more accessible introduction to the estate's style."
+      },
+      {
+        "text": "A bottle of Screaming Eagle",
+        "correct": false,
+        "feedback": "Screaming Eagle is nearly impossible to obtain and sells at auction prices. Carruades de Lafite is the better call."
+      },
+      {
+        "text": "A Biondi-Santi Riserva",
+        "correct": false,
+        "feedback": "Biondi-Santi makes Sangiovese in Tuscany, a different region and grape. Carruades de Lafite is the better call."
+      }
+    ]
+  },
+  "quickCheck": {
+    "eyebrow": "Quick check",
+    "title": "Three questions",
+    "questions": [
+      {
+        "prompt": "Which estate makes Romanée-Conti and La Tâche?",
+        "options": [
+          "Château Lafite Rothschild",
+          "Domaine de la Romanée-Conti",
+          "Harlan Estate"
+        ],
+        "answer": 1,
+        "explanation": "Domaine de la Romanée-Conti farms both Grand Cru vineyards in Burgundy."
+      },
+      {
+        "prompt": "Which estate established Brunello di Montalcino as its own style?",
+        "options": [
+          "Biondi-Santi",
+          "López de Heredia",
+          "Screaming Eagle"
+        ],
+        "answer": 0,
+        "explanation": "Biondi-Santi did, in the late 19th century, with age-worthy Sangiovese."
+      },
+      {
+        "prompt": "How do most people get a bottle of Screaming Eagle?",
+        "options": [
+          "At most wine shops",
+          "Only by the glass",
+          "Through the mailing list or at auction"
+        ],
+        "answer": 2,
+        "explanation": "With fewer than 1,000 cases a year, Screaming Eagle sells through a mailing list, and bottles reach very high prices at auction."
+      }
+    ]
+  },
+  "tryThisWeek": {
+    "eyebrow": "Take it to the glass",
+    "title": "Three things to try this week",
+    "items": [
+      "Look up recent auction prices for two producers in this lesson",
+      "Taste a Rioja Gran Reserva and look for dried red fruit, leather, and tobacco",
+      "Taste a Brunello di Montalcino and look for cherry, earth, and leather"
+    ]
+  }
+}

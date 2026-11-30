@@ -1,0 +1,156 @@
+{
+  "fileLocation": "data/lesson-blocks/introduction-to-wine/intro-course-wine-geography.json",
+  "lessonSlug": "intro-course-wine-geography",
+  "summary": "How mountains, water, fog, and wind decide where grapes grow and how they taste.",
+  "flashCards": {
+    "afterSection": 1,
+    "eyebrow": "Flash cards",
+    "title": "Four features that shape wine",
+    "intro": "Tap a feature. One card each, in the words of this lesson.",
+    "chooseLabel": "Choose a feature",
+    "cards": [
+      {
+        "name": "Mountains",
+        "tag": "Example: the Andes and Mendoza",
+        "text": "They block rain, creating dry rain shadows, and their high sites have cool nights that preserve acidity in ripe grapes."
+      },
+      {
+        "name": "Rivers and lakes",
+        "tag": "Example: the Mosel and Lake Geneva",
+        "text": "Water absorbs heat by day and releases it at night, which prevents frost and extends the growing season. The Mosel also reflects sunlight onto its steep slopes."
+      },
+      {
+        "name": "Fog",
+        "tag": "Example: Russian River Valley",
+        "text": "Morning fog cools the vineyards, delays ripening, and keeps acidity."
+      },
+      {
+        "name": "Wind",
+        "tag": "Example: the zonda and the mistral",
+        "text": "Wind can dry out vines or cool them. Argentina's zonda and France's mistral both shape their regions."
+      }
+    ]
+  },
+  "toggleBuilder": {
+    "afterSection": 2,
+    "eyebrow": "Try it",
+    "title": "Pick a vineyard site",
+    "intro": "In the Northern Hemisphere, choose the slope and the elevation, and see what reaches the glass.",
+    "controls": [
+      {
+        "id": "slope",
+        "label": "Slope",
+        "options": [
+          {
+            "id": "south",
+            "label": "South-facing",
+            "notes": [
+              "Riper fruit",
+              "Fuller body"
+            ],
+            "line": "A south-facing slope gets the most sunlight."
+          },
+          {
+            "id": "north",
+            "label": "North-facing",
+            "notes": [
+              "Lighter body",
+              "Higher acidity"
+            ],
+            "line": "A north-facing slope stays cooler."
+          }
+        ]
+      },
+      {
+        "id": "elevation",
+        "label": "Elevation",
+        "options": [
+          {
+            "id": "low",
+            "label": "Low",
+            "notes": [],
+            "line": "Lower sites stay warmer."
+          },
+          {
+            "id": "high",
+            "label": "High",
+            "notes": [],
+            "line": "Cool nights at altitude preserve acidity."
+          }
+        ]
+      }
+    ],
+    "styles": [
+      {
+        "when": {
+          "slope": "south",
+          "elevation": "low"
+        },
+        "name": "Ripe and full"
+      },
+      {
+        "when": {
+          "slope": "south",
+          "elevation": "high"
+        },
+        "name": "Ripe, with fresh acidity"
+      },
+      {
+        "when": {
+          "slope": "north",
+          "elevation": "low"
+        },
+        "name": "Lighter and fresher"
+      },
+      {
+        "when": {},
+        "name": "Crisp, with high acidity"
+      }
+    ]
+  },
+  "quickCheck": {
+    "eyebrow": "Quick check",
+    "title": "Three questions",
+    "questions": [
+      {
+        "prompt": "What is a rain shadow?",
+        "options": [
+          "The dry side of a mountain range, where less rain falls",
+          "A cloudy day during harvest",
+          "Shade from a tall row of vines"
+        ],
+        "answer": 0,
+        "explanation": "Mountains block rain on their far side. The Andes protect Mendoza from heavy rainfall, and dry air also means less disease."
+      },
+      {
+        "prompt": "How does the Mosel River help its vineyards?",
+        "options": [
+          "It floods the vines with cool water",
+          "It reflects sunlight onto the steep slopes",
+          "It blocks the wind"
+        ],
+        "answer": 1,
+        "explanation": "The Mosel reflects sunlight onto its steep vineyard slopes, which helps the grapes ripen in a marginal climate."
+      },
+      {
+        "prompt": "What does terroir mean?",
+        "options": [
+          "The winemaker's signature style",
+          "The age of the vines",
+          "The complete natural environment of a vineyard"
+        ],
+        "answer": 2,
+        "explanation": "Terroir brings together climate, soil, topography, and geography, which is why wines from specific sites taste distinctive."
+      }
+    ]
+  },
+  "tryThisWeek": {
+    "eyebrow": "Take it to the glass",
+    "title": "Three things to try this week",
+    "items": [
+      "Find the region of a wine you like on a map and look for nearby mountains, rivers, or ocean",
+      "Taste a Chablis and a Meursault and notice how two Burgundy Chardonnays differ",
+      "Taste a Russian River Valley Pinot Noir and look for the fresh acidity that morning fog helps keep"
+    ]
+  }
+}

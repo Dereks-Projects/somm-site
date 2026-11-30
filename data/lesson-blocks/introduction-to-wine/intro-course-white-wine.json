@@ -1,4 +1,5 @@
 {
+  "fileLocation": "data/lesson-blocks/introduction-to-wine/intro-course-white-wine.json",
   "lessonSlug": "intro-course-white-wine",
   "summary": "How grape variety, climate, and winemaking technique work together to create distinct flavors and styles.",
   "toggleBuilder": {
@@ -170,7 +171,7 @@
           "from": "Bone-dry",
           "to": "Sweetly luscious"
         },
-        "headline": "The full range, held up by brilliant acidity",
+        "headline": "The full range, held up by high acidity",
         "notes": [
           "Peach",
           "Apricot",

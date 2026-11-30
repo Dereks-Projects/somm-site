@@ -1,0 +1,146 @@
+{
+  "fileLocation": "data/lesson-blocks/introduction-to-wine/intro-course-new-world.json",
+  "lessonSlug": "intro-course-new-world",
+  "summary": "How sunshine and the freedom to experiment shape the fruit-forward wines of California, Oregon, Australia, and Argentina.",
+  "compareSwitch": {
+    "afterSection": 2,
+    "eyebrow": "Compare",
+    "title": "Two New World styles, side by side",
+    "intro": "New World does not mean one style. Climate makes the difference.",
+    "cards": [
+      {
+        "name": "Napa Valley Cabernet Sauvignon",
+        "headline": "Powerful and fruit-forward",
+        "notes": [
+          "Blackberry",
+          "Cassis",
+          "Plum",
+          "Vanilla",
+          "Toast"
+        ],
+        "footnote": "Warm days and cool nights. Compared with Bordeaux: riper tannins and higher alcohol."
+      },
+      {
+        "name": "Willamette Valley Pinot Noir",
+        "headline": "Bright and earthy",
+        "notes": [
+          "Bright red fruit",
+          "Earthy"
+        ],
+        "footnote": "Cool climate and volcanic soils. Closer to Burgundy in style, with slightly riper fruit."
+      }
+    ]
+  },
+  "flashCards": {
+    "afterSection": 3,
+    "eyebrow": "Flash cards",
+    "title": "Three Southern Hemisphere reds",
+    "intro": "Tap a region. One card each, in the words of this lesson.",
+    "chooseLabel": "Choose a region",
+    "cards": [
+      {
+        "name": "Barossa Valley",
+        "tag": "Australia · Shiraz",
+        "text": "Intense and concentrated, with ripe tannins and generous alcohol.",
+        "notes": [
+          "Blackberry",
+          "Plum",
+          "Chocolate"
+        ],
+        "body": 5,
+        "bodyLabel": "Full"
+      },
+      {
+        "name": "McLaren Vale",
+        "tag": "Australia · Shiraz",
+        "text": "Similar power to Barossa, with added mint and eucalyptus.",
+        "notes": [
+          "Mint",
+          "Eucalyptus"
+        ],
+        "body": 5,
+        "bodyLabel": "Full"
+      },
+      {
+        "name": "Mendoza",
+        "tag": "Argentina · Malbec",
+        "text": "High-altitude vineyards give deep color, velvety tannins, and mountain-grown acidity.",
+        "notes": [
+          "Plum",
+          "Blackberry",
+          "Violet"
+        ],
+        "body": 4,
+        "bodyLabel": "Full"
+      }
+    ]
+  },
+  "scenario": {
+    "eyebrow": "Your call",
+    "title": "Put it to work",
+    "intro": "Reading builds knowledge. Choosing builds judgment.",
+    "prompt": "A guest tells you: “I love a big Napa Cabernet. I would like to try something new from South America.” Which bottle do you reach for?",
+    "choices": [
+      {
+        "text": "A Malbec from Mendoza",
+        "correct": true,
+        "feedback": "Mendoza Malbec is deeply colored and full-bodied, with velvety tannins: the same big style, from a new place."
+      },
+      {
+        "text": "A Pinot Noir from Willamette Valley",
+        "correct": false,
+        "feedback": "Willamette is in Oregon, and its Pinot Noir is lighter, with bright red fruit. Mendoza Malbec is the better call."
+      },
+      {
+        "text": "A Torrontés from Argentina",
+        "correct": false,
+        "feedback": "Torrontés is an aromatic white grape. Mendoza Malbec is the better call."
+      }
+    ]
+  },
+  "quickCheck": {
+    "eyebrow": "Quick check",
+    "title": "Three questions",
+    "questions": [
+      {
+        "prompt": "What do New World labels usually lead with?",
+        "options": [
+          "The grape variety",
+          "The village or vineyard",
+          "The aging time"
+        ],
+        "answer": 0,
+        "explanation": "New World labels typically emphasize the grape variety, which makes it easier to learn what you like."
+      },
+      {
+        "prompt": "Compared with Bordeaux, Napa Cabernet usually shows:",
+        "options": [
+          "Higher acidity and lower alcohol",
+          "Riper tannins and higher alcohol",
+          "Lighter color and softer fruit"
+        ],
+        "answer": 1,
+        "explanation": "Napa's warm days produce Cabernets with riper tannins and higher alcohol than Bordeaux."
+      },
+      {
+        "prompt": "What is Torrontés?",
+        "options": [
+          "A red grape from Australia",
+          "A style of Napa Cabernet",
+          "An aromatic white grape from Argentina"
+        ],
+        "answer": 2,
+        "explanation": "Torrontés is an aromatic white variety, one of Argentina's specialties alongside Malbec."
+      }
+    ]
+  },
+  "tryThisWeek": {
+    "eyebrow": "Take it to the glass",
+    "title": "Three things to try this week",
+    "items": [
+      "Taste a Napa Cabernet and a red Bordeaux side by side and compare the ripeness of the fruit",
+      "Read the front label of a New World wine and find the grape variety",
+      "Taste a Mendoza Malbec and look for plum, blackberry, and violet"
+    ]
+  }
+}

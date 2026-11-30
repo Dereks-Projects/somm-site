@@ -14,11 +14,19 @@
 
 import introCourseWhiteWine from './introduction-to-wine/intro-course-white-wine.json';
 import introCourseRedWine from './introduction-to-wine/intro-course-red-wine.json';
+import introCourseOldWorld from './introduction-to-wine/intro-course-old-world.json';
+import introCourseNewWorld from './introduction-to-wine/intro-course-new-world.json';
+import introCourseWineGeography from './introduction-to-wine/intro-course-wine-geography.json';
+import introCourseGreatProducers from './introduction-to-wine/intro-course-great-producers.json';
 
 const LESSON_BLOCKS = {
   'introduction-to-wine': {
     'intro-course-white-wine': introCourseWhiteWine,
     'intro-course-red-wine': introCourseRedWine,
+    'intro-course-old-world': introCourseOldWorld,
+    'intro-course-new-world': introCourseNewWorld,
+    'intro-course-wine-geography': introCourseWineGeography,
+    'intro-course-great-producers': introCourseGreatProducers,
   },
 };
 

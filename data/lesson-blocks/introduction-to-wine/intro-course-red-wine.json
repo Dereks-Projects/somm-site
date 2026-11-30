@@ -6,7 +6,7 @@
     "afterSection": 2,
     "eyebrow": "Compare",
     "title": "Merlot and Cabernet, side by side",
-    "intro": "Bordeaux's two great grapes. They often blend together: Merlot softens Cabernet's structure, and Cabernet adds backbone to Merlot.",
+    "intro": "The two grapes at the foundation of Bordeaux. They often blend together: Merlot softens Cabernet's structure, and Cabernet adds backbone to Merlot.",
     "cards": [
       {
         "name": "Merlot",
@@ -19,7 +19,7 @@
           "Vanilla",
           "Herbal"
         ],
-        "footnote": "Ripens earlier and has less tannin. Famous on Bordeaux's Right Bank, in Pomerol and Saint-Émilion."
+        "footnote": "Ripens earlier and has less tannin. The lead grape on Bordeaux's Right Bank, in Pomerol and Saint-Émilion."
       },
       {
         "name": "Cabernet Sauvignon",
@@ -33,7 +33,7 @@
           "Graphite",
           "Bell pepper"
         ],
-        "footnote": "Thick skins give deep color and firm tannins. Famous on Bordeaux's Left Bank, in Pauillac and Margaux, and in Napa Valley."
+        "footnote": "Thick skins give deep color and firm tannins. The lead grape on Bordeaux's Left Bank, in Pauillac and Margaux, and in Napa Valley."
       }
     ]
   },
