@@ -47,7 +47,12 @@
     "bodyImageAlt": "More Red Wines",
     "paragraph3title": "Exploring Additional Red Varieties",
     "paragraph3": "Syrah, known as Shiraz in Australia, produces full-bodied wines with dark fruit flavors of blackberry and blueberry, complemented by black pepper, olive, smoked meat, and violet notes. France's Northern Rhône crafts elegant, age-worthy Syrahs, while Australia's Barossa Valley delivers bold, jammy Shiraz with ripe fruit and chocolate characteristics. Grenache grows widely in Spain and France's Southern Rhône, contributing red berry flavors, spice notes, and soft tannins to both varietal wines and blends like Châteauneuf-du-Pape. The grape thrives in hot, dry climates and produces wines with generous alcohol and fruity approachability. Malbec has found its ideal home in Argentina's Mendoza region, where high altitude vineyards yield inky, full-bodied wines with plum, blackberry, and violet flavors alongside velvety tannins. Each variety demonstrates how grape genetics interact with environment to create distinct flavor profiles, tannin levels, and aging trajectories, expanding your understanding of red wine's remarkable diversity.",
-    "conclusion": "Red wine styles span a spectrum from Pinot Noir's delicate refinement to Cabernet Sauvignon's powerful structure, with countless expressions in between. Each variety brings distinct tannin levels, fruit profiles, and body weights shaped by both natural factors and winemaking choices. Understanding these differences helps you navigate red wine selection confidently, whether seeking lighter wines for fish dishes or robust bottles to accompany grilled meats. This diversity reflects red wine's capacity to express both place and grape with compelling clarity."
+    "conclusion": "Red wine styles span a spectrum from Pinot Noir's delicate refinement to Cabernet Sauvignon's powerful structure, with countless expressions in between. Each variety brings distinct tannin levels, fruit profiles, and body weights shaped by both natural factors and winemaking choices. Understanding these differences helps you navigate red wine selection confidently, whether seeking lighter wines for fish dishes or robust bottles to accompany grilled meats. This diversity reflects red wine's capacity to express both place and grape with compelling clarity.",
+    "furtherReading": [
+      { "title": "A Closer Look at Pinot Noir", "slug": "look-at-pinot-noir" },
+      { "title": "Merlot Is The Velvet Powerhouse of Fine Wine", "slug": "merlot-velvet-powerhouse-of-wine" },
+      { "title": "Cabernet Sauvignon Rules the World", "slug": "cabernet-sauvignon-rules-the-world" }
+    ]
   },
   {
     "id": 3,
