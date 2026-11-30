@@ -1,0 +1,125 @@
+{
+  "fileLocation": "data/lesson-blocks/introduction-to-wine/intro-course-bordeaux-grapes.json",
+  "lessonSlug": "intro-course-bordeaux-grapes",
+  "summary": "How Cabernet Sauvignon and Merlot shape Left and Right Bank Bordeaux, and how to guide guests between them.",
+  "compareSwitch": {
+    "afterSection": 2,
+    "eyebrow": "Compare",
+    "title": "Left Bank and Right Bank, side by side",
+    "intro": "The same grapes, in different proportions, on different soils.",
+    "cards": [
+      {
+        "name": "Left Bank",
+        "headline": "Structured and age-worthy",
+        "notes": [
+          "Cassis",
+          "Cedar",
+          "Firm acidity"
+        ],
+        "footnote": "Gravel soils. Cabernet Sauvignon leads, at 60 to 80 percent of the blend. Pauillac, Margaux, Saint-Julien, Pessac-Léognan."
+      },
+      {
+        "name": "Right Bank",
+        "headline": "Soft and approachable",
+        "notes": [
+          "Plum",
+          "Chocolate",
+          "Truffle"
+        ],
+        "footnote": "Clay and limestone soils. Merlot leads, at 60 to 90 percent, with Cabernet Franc. Pomerol and Saint-Émilion."
+      }
+    ]
+  },
+  "flashCards": {
+    "afterSection": 3,
+    "eyebrow": "Flash cards",
+    "title": "How Bordeaux ranks its wines",
+    "intro": "Tap a system. One card each, in the words of this lesson.",
+    "chooseLabel": "Choose a system",
+    "cards": [
+      {
+        "name": "1855 Classification",
+        "tag": "Left Bank",
+        "text": "Ranks Left Bank estates in five growths, First through Fifth, based on 19th-century prices. It included only one Graves property."
+      },
+      {
+        "name": "Saint-Émilion",
+        "tag": "Right Bank",
+        "text": "Its own classification, reviewed about every ten years: Premier Grand Cru Classé A and B, and Grand Cru Classé."
+      },
+      {
+        "name": "Pomerol",
+        "tag": "Right Bank",
+        "text": "No official classification, yet it makes some of Bordeaux's most expensive wines."
+      }
+    ]
+  },
+  "scenario": {
+    "eyebrow": "Your call",
+    "title": "Put it to work",
+    "intro": "Reading builds knowledge. Choosing builds judgment.",
+    "prompt": "A guest tells you: “I want a Bordeaux to cellar for twenty years.” Which bottle do you reach for?",
+    "choices": [
+      {
+        "text": "A Left Bank Bordeaux from Pauillac",
+        "correct": true,
+        "feedback": "Pauillac is Cabernet Sauvignon-led Left Bank Bordeaux: structured, firm, and built to soften over decades."
+      },
+      {
+        "text": "A Merlot-based Right Bank Bordeaux",
+        "correct": false,
+        "feedback": "Right Bank wines are softer and suit earlier drinking. Pauillac is the better call."
+      },
+      {
+        "text": "Any bottle with a classified-growth label",
+        "correct": false,
+        "feedback": "A classification reflects historical reputation, not a promise about every wine. Choose by style: Pauillac is the better call."
+      }
+    ]
+  },
+  "quickCheck": {
+    "eyebrow": "Quick check",
+    "title": "Three questions",
+    "questions": [
+      {
+        "prompt": "Which soils suit Cabernet Sauvignon on the Left Bank?",
+        "options": [
+          "Gravel",
+          "Clay",
+          "Volcanic ash"
+        ],
+        "answer": 0,
+        "explanation": "Gravelly soils drain well and hold the day's heat, which helps late-ripening Cabernet Sauvignon."
+      },
+      {
+        "prompt": "Which months most often decide a Bordeaux vintage?",
+        "options": [
+          "March and April",
+          "September and October",
+          "December and January"
+        ],
+        "answer": 1,
+        "explanation": "Vintage quality often depends on September and October weather; warm, dry conditions let Cabernet ripen fully."
+      },
+      {
+        "prompt": "What was the 1855 Classification based on?",
+        "options": [
+          "Blind tastings",
+          "Vineyard size",
+          "The prices of the time"
+        ],
+        "answer": 2,
+        "explanation": "It was based on 19th-century pricing rather than current quality."
+      }
+    ]
+  },
+  "tryThisWeek": {
+    "eyebrow": "Take it to the glass",
+    "title": "Three things to try this week",
+    "items": [
+      "Taste a Left Bank and a Right Bank Bordeaux side by side and compare the tannins",
+      "Find the appellation on a Bordeaux label and say which bank it comes from",
+      "Look up which growth a Left Bank château holds in the 1855 Classification"
+    ]
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "fileLocation": "data/lesson-blocks/introduction-to-wine/intro-course-more-pinotnoir.json",
+  "lessonSlug": "intro-course-more-pinotnoir",
+  "summary": "How weather, winemaking, and place shape Pinot Noir, from Blanc de Noirs Champagne to red Burgundy.",
+  "toggleBuilder": {
+    "afterSection": 1,
+    "eyebrow": "Try it",
+    "title": "Grow a Pinot Noir",
+    "intro": "Choose the weather and when to pick, and see what reaches the glass.",
+    "controls": [
+      {
+        "id": "vintage",
+        "label": "Growing season",
+        "options": [
+          {
+            "id": "cool",
+            "label": "Cool year",
+            "notes": [
+              "Bright red fruit",
+              "Higher acidity",
+              "Lighter body"
+            ],
+            "line": "A cool year gives lighter wines with bright red fruit."
+          },
+          {
+            "id": "warm",
+            "label": "Warm year",
+            "notes": [
+              "Darker cherry",
+              "Plum",
+              "More alcohol"
+            ],
+            "line": "A warm year gives fuller wines with darker fruit."
+          }
+        ]
+      },
+      {
+        "id": "harvest",
+        "label": "Harvest",
+        "options": [
+          {
+            "id": "ripe",
+            "label": "Ripe",
+            "notes": [],
+            "line": "Picked ripe, the wine keeps Pinot Noir's delicate character."
+          },
+          {
+            "id": "early",
+            "label": "Too early",
+            "notes": [
+              "Green, vegetal notes"
+            ],
+            "line": "Picked too early, the grapes taste green."
+          },
+          {
+            "id": "late",
+            "label": "Too late",
+            "notes": [
+              "Jammy fruit"
+            ],
+            "line": "Picked too late, jammy fruit hides the grape's character."
+          }
+        ]
+      }
+    ],
+    "styles": [
+      {
+        "when": {
+          "harvest": "early"
+        },
+        "name": "Green and underripe"
+      },
+      {
+        "when": {
+          "harvest": "late"
+        },
+        "name": "Jammy and overripe"
+      },
+      {
+        "when": {
+          "vintage": "cool"
+        },
+        "name": "Light and bright"
+      },
+      {
+        "when": {},
+        "name": "Fuller and darker"
+      }
+    ]
+  },
+  "compareSwitch": {
+    "afterSection": 3,
+    "eyebrow": "Compare",
+    "title": "Pinot Noir and red Burgundy, side by side",
+    "intro": "Same grape, two philosophies.",
+    "cards": [
+      {
+        "name": "New World Pinot Noir",
+        "headline": "Ripe and fruit-forward",
+        "notes": [
+          "Sweeter fruit",
+          "Vanilla",
+          "Toast"
+        ],
+        "footnote": "New oak, higher alcohol, and fuller body. Many drink well on release."
+      },
+      {
+        "name": "Red Burgundy",
+        "headline": "Earthy and savory",
+        "notes": [
+          "Earthy",
+          "Savory",
+          "Firm acidity"
+        ],
+        "footnote": "Older oak, moderate alcohol, and lighter color. Often closed when young; needs years."
+      }
+    ]
+  },
+  "scenario": {
+    "eyebrow": "Your call",
+    "title": "Put it to work",
+    "intro": "Reading builds knowledge. Choosing builds judgment.",
+    "prompt": "A guest tells you: “I would like a red Burgundy that is soft and ready to drink tonight.” Which bottle do you reach for?",
+    "choices": [
+      {
+        "text": "A Volnay, from the Côte de Beaune",
+        "correct": true,
+        "feedback": "The Côte de Beaune, including Volnay, makes slightly softer red Burgundy that is ready to enjoy young."
+      },
+      {
+        "text": "A young Grand Cru from the Côte de Nuits",
+        "correct": false,
+        "feedback": "The Côte de Nuits makes the most structured, age-worthy red Burgundy, and young bottles can seem closed. Volnay is the better call."
+      },
+      {
+        "text": "A California Pinot Noir",
+        "correct": false,
+        "feedback": "It may be soft and ready, but the guest asked for Burgundy. Volnay is the better call."
+      }
+    ]
+  },
+  "quickCheck": {
+    "eyebrow": "Quick check",
+    "title": "Three questions",
+    "questions": [
+      {
+        "prompt": "How does a cool vintage change Pinot Noir?",
+        "options": [
+          "Lighter body, bright red fruit, and higher acidity",
+          "Darker fruit and more alcohol",
+          "More tannin and deeper color"
+        ],
+        "answer": 0,
+        "explanation": "Cool vintages give lighter-bodied wines with bright red fruit and higher acidity; warm years give fuller wines with darker cherry and plum."
+      },
+      {
+        "prompt": "What is Blanc de Noirs Champagne made from?",
+        "options": [
+          "Chardonnay",
+          "Pinot Noir, and sometimes Pinot Meunier",
+          "Sauvignon Blanc"
+        ],
+        "answer": 1,
+        "explanation": "It is made from Pinot Noir and sometimes Pinot Meunier, without skin contact, so it stays pale."
+      },
+      {
+        "prompt": "Which Côte de Nuits village is known for perfume and delicacy?",
+        "options": [
+          "Gevrey-Chambertin",
+          "Pommard",
+          "Chambolle-Musigny"
+        ],
+        "answer": 2,
+        "explanation": "Chambolle-Musigny offers perfume and delicacy; Gevrey-Chambertin offers power and earthiness."
+      }
+    ]
+  },
+  "tryThisWeek": {
+    "eyebrow": "Take it to the glass",
+    "title": "Three things to try this week",
+    "items": [
+      "Taste a California Pinot Noir and a red Burgundy side by side and compare the fruit and the oak",
+      "Compare two vintages of the same Pinot Noir and look for the weather's effect on body and fruit",
+      "Smell a Pinot Noir and look for cherry, raspberry, and mushroom"
+    ]
+  }
+}

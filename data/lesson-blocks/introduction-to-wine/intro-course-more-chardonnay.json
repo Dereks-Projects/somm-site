@@ -1,0 +1,145 @@
+{
+  "fileLocation": "data/lesson-blocks/introduction-to-wine/intro-course-more-chardonnay.json",
+  "lessonSlug": "intro-course-more-chardonnay",
+  "summary": "How malolactic fermentation, oak, and place shape Chardonnay, from Blanc de Blancs Champagne to white Burgundy.",
+  "flashCards": {
+    "afterSection": 2,
+    "eyebrow": "Flash cards",
+    "title": "Chardonnay's range",
+    "intro": "Tap a style. One card each, in the words of this lesson.",
+    "chooseLabel": "Choose a style",
+    "cards": [
+      {
+        "name": "Blanc de Blancs Champagne",
+        "tag": "Champagne · 100% Chardonnay",
+        "text": "Made entirely from Chardonnay. Extended aging on the lees adds toasty, brioche-like notes.",
+        "notes": [
+          "Citrus",
+          "Mineral",
+          "Brioche"
+        ],
+        "body": 2,
+        "bodyLabel": "Light"
+      },
+      {
+        "name": "Chablis",
+        "tag": "Northern Burgundy",
+        "text": "Lean and mineral-driven, often made without oak, from limestone soils.",
+        "notes": [
+          "Green apple",
+          "Oyster shell"
+        ],
+        "body": 2,
+        "bodyLabel": "Light"
+      },
+      {
+        "name": "Côte de Beaune",
+        "tag": "Meursault, Puligny-Montrachet, Chassagne-Montrachet",
+        "text": "Richer styles, usually aged in oak, that balance ripeness with tension.",
+        "notes": [
+          "Stone fruit",
+          "Hazelnut",
+          "Buttered toast"
+        ],
+        "body": 4,
+        "bodyLabel": "Full"
+      }
+    ]
+  },
+  "compareSwitch": {
+    "afterSection": 3,
+    "eyebrow": "Compare",
+    "title": "Chardonnay and white Burgundy, side by side",
+    "intro": "Same grape, two philosophies.",
+    "cards": [
+      {
+        "name": "New World Chardonnay",
+        "headline": "Ripe fruit and oak",
+        "notes": [
+          "Vanilla",
+          "Toast",
+          "Buttery"
+        ],
+        "footnote": "Higher alcohol and fuller body, usually with full malolactic fermentation. Made to enjoy right away."
+      },
+      {
+        "name": "White Burgundy",
+        "headline": "Place before grape",
+        "notes": [
+          "Minerality",
+          "Restrained fruit",
+          "Higher acidity"
+        ],
+        "footnote": "Older oak barrels, partial or no malolactic fermentation, and longer aging. Unfolds over years."
+      }
+    ]
+  },
+  "scenario": {
+    "eyebrow": "Your call",
+    "title": "Put it to work",
+    "intro": "Reading builds knowledge. Choosing builds judgment.",
+    "prompt": "A guest tells you: “I would like a glass of bubbles, but I only drink Chardonnay.” Which bottle do you reach for?",
+    "choices": [
+      {
+        "text": "A Blanc de Blancs Champagne",
+        "correct": true,
+        "feedback": "Blanc de Blancs is made entirely from Chardonnay, with citrus, mineral, and brioche notes."
+      },
+      {
+        "text": "A Blanc de Noirs Champagne",
+        "correct": false,
+        "feedback": "Blanc de Noirs is made from Pinot Noir. Blanc de Blancs is the better call."
+      },
+      {
+        "text": "A Chablis",
+        "correct": false,
+        "feedback": "Chablis is Chardonnay, but it is a still wine, and the guest asked for bubbles. Blanc de Blancs is the better call."
+      }
+    ]
+  },
+  "quickCheck": {
+    "eyebrow": "Quick check",
+    "title": "Three questions",
+    "questions": [
+      {
+        "prompt": "What does malolactic fermentation do to Chardonnay?",
+        "options": [
+          "Converts sharp malic acid into softer lactic acid",
+          "Adds vanilla from the barrel",
+          "Raises the alcohol"
+        ],
+        "answer": 0,
+        "explanation": "It turns sharp malic acid into softer lactic acid, creating buttery, creamy aromas and a rounder feel."
+      },
+      {
+        "prompt": "In a warm climate, Chardonnay tends to taste of:",
+        "options": [
+          "Green apple and lemon",
+          "Pineapple, mango, and banana",
+          "Peach and nectarine"
+        ],
+        "answer": 1,
+        "explanation": "Cool climates give green apple, lemon, and pear; moderate ones give peach and nectarine; warm ones give pineapple, mango, and banana."
+      },
+      {
+        "prompt": "How does white Burgundy usually use oak?",
+        "options": [
+          "New barrels for strong vanilla and toast",
+          "No oak at all",
+          "Older barrels that add less obvious wood flavor"
+        ],
+        "answer": 2,
+        "explanation": "Burgundian producers typically use older oak barrels, so the wood shows less and the place shows more."
+      }
+    ]
+  },
+  "tryThisWeek": {
+    "eyebrow": "Take it to the glass",
+    "title": "Three things to try this week",
+    "items": [
+      "Taste a Chablis and a Napa Chardonnay side by side and compare the acidity and the oak",
+      "Try a Blanc de Blancs Champagne and look for citrus and brioche",
+      "Read a white Burgundy label and find the village name"
+    ]
+  }
+}

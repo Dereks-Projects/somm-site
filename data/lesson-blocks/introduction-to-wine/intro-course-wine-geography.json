@@ -35,7 +35,7 @@
     "afterSection": 2,
     "eyebrow": "Try it",
     "title": "Pick a vineyard site",
-    "intro": "In the Northern Hemisphere, choose the slope and the elevation, and see what reaches the glass.",
+    "intro": "In the Northern Hemisphere, choose the slope and the elevation, and see what reaches the glass. South of the equator, it flips: north-facing slopes get the most sun.",
     "controls": [
       {
         "id": "slope",
