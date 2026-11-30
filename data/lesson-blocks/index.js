@@ -18,6 +18,9 @@ import introCourseOldWorld from './introduction-to-wine/intro-course-old-world.j
 import introCourseNewWorld from './introduction-to-wine/intro-course-new-world.json';
 import introCourseWineGeography from './introduction-to-wine/intro-course-wine-geography.json';
 import introCourseGreatProducers from './introduction-to-wine/intro-course-great-producers.json';
+import introCourseMoreChardonnay from './introduction-to-wine/intro-course-more-chardonnay.json';
+import introCourseMorePinotNoir from './introduction-to-wine/intro-course-more-pinotnoir.json';
+import introCourseBordeauxGrapes from './introduction-to-wine/intro-course-bordeaux-grapes.json';
 
 const LESSON_BLOCKS = {
   'introduction-to-wine': {
@@ -27,6 +30,9 @@ const LESSON_BLOCKS = {
     'intro-course-new-world': introCourseNewWorld,
     'intro-course-wine-geography': introCourseWineGeography,
     'intro-course-great-producers': introCourseGreatProducers,
+    'intro-course-more-chardonnay': introCourseMoreChardonnay,
+    'intro-course-more-pinotnoir': introCourseMorePinotNoir,
+    'intro-course-bordeaux-grapes': introCourseBordeauxGrapes,
   },
 };
 
