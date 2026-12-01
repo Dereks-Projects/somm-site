@@ -27,6 +27,9 @@ import buildingAndManagingAWineList from './the-sommelier-position/building-and-
 import tablesideMannerAndGuestRelations from './the-sommelier-position/tableside-manner-and-guest-relations.json';
 import tastingMethodologyAndPalateDevelopment from './the-sommelier-position/tasting-methodology-and-palate-development.json';
 import certificationAndCareerDevelopment from './the-sommelier-position/certification-and-career-development.json';
+import beverageProgramDesignAndStrategy from './beverage-management-proseminar/beverage-program-design-and-strategy.json';
+import financialAcumenAndCostControl from './beverage-management-proseminar/financial-acumen-and-cost-control.json';
+import vendorRelationsAndPurchasing from './beverage-management-proseminar/vendor-relations-and-purchasing.json';
 
 const LESSON_BLOCKS = {
   'introduction-to-wine': {
@@ -47,6 +50,11 @@ const LESSON_BLOCKS = {
     'tableside-manner-and-guest-relations': tablesideMannerAndGuestRelations,
     'tasting-methodology-and-palate-development': tastingMethodologyAndPalateDevelopment,
     'certification-and-career-development': certificationAndCareerDevelopment,
+  },
+  'beverage-management-proseminar': {
+    'beverage-program-design-and-strategy': beverageProgramDesignAndStrategy,
+    'financial-acumen-and-cost-control': financialAcumenAndCostControl,
+    'vendor-relations-and-purchasing': vendorRelationsAndPurchasing,
   },
 };
 

@@ -1,0 +1,140 @@
+{
+  "fileLocation": "data/lesson-blocks/beverage-management-proseminar/beverage-program-design-and-strategy.json",
+  "lessonSlug": "beverage-program-design-and-strategy",
+  "summary": "How to define a beverage program's vision and market position, build it across every category, and launch it in phases leadership can measure.",
+  "compareSwitch": {
+    "afterSection": 1,
+    "eyebrow": "Compare",
+    "title": "Three properties, three programs",
+    "intro": "Every beverage program serves a specific guest in a specific context. Clarity about both comes before any tactical decision.",
+    "cards": [
+      {
+        "name": "Luxury resort",
+        "headline": "Global depth",
+        "notes": [
+          "Prestige allocations",
+          "Premium by-the-glass offerings"
+        ],
+        "footnote": "Serves international travelers, corporate groups, and celebratory diners at elevated price points."
+      },
+      {
+        "name": "Neighborhood restaurant",
+        "headline": "Quality with accessibility",
+        "notes": [
+          "Rotates frequently",
+          "Repeat visits"
+        ],
+        "footnote": "Its loyal local guests know what comparable wines cost at retail, and the pricing respects that."
+      },
+      {
+        "name": "Multi-outlet hotel",
+        "headline": "Coherence across venues",
+        "notes": [
+          "Program coherence",
+          "Distinct identity"
+        ],
+        "footnote": "One program across every venue, with room for each restaurant and bar to express its own identity."
+      }
+    ]
+  },
+  "calculators": [
+    {
+      "kind": "blend",
+      "afterSection": 2,
+      "eyebrow": "Run the numbers",
+      "title": "Blend the targets",
+      "intro": "Every category carries its own cost target, and the mix of what sells sets the blended number on the P&L. Change a share or a target and watch the blend move.",
+      "values": {
+        "revenue": 100000
+      },
+      "categories": [
+        {
+          "name": "Wine",
+          "share": 50,
+          "cost": 30
+        },
+        {
+          "name": "Spirits and cocktails",
+          "share": 30,
+          "cost": 20
+        },
+        {
+          "name": "Beer",
+          "share": 12,
+          "cost": 16
+        },
+        {
+          "name": "Non-alcoholic",
+          "share": 8,
+          "cost": 18
+        }
+      ],
+      "note": "These example targets follow the order a disciplined program runs: wine highest, spirits below wine, and beer lowest. Set your own from your property's history."
+    }
+  ],
+  "orderSteps": {
+    "afterSection": 3,
+    "eyebrow": "Put it in order",
+    "title": "Phase the launch",
+    "intro": "A phased plan prevents the common mistake of launching an entire program at once, and each phase carries its own milestones, budget, and success metrics. Tap the phases in order.",
+    "steps": [
+      {
+        "text": "The core wine list and a signature cocktail menu",
+        "why": "Phase one establishes the program's identity."
+      },
+      {
+        "text": "Reserve wines, an expanded spirits back bar, and a non-alcoholic program",
+        "why": "Phase two adds depth."
+      },
+      {
+        "text": "Seasonal cocktails, wine dinners, educational events, and exclusive allocations",
+        "why": "Phase three sets the property apart in the market."
+      }
+    ]
+  },
+  "quickCheck": {
+    "eyebrow": "Quick check",
+    "title": "Three questions",
+    "questions": [
+      {
+        "prompt": "What should a beverage strategy define before a single bottle is selected?",
+        "options": [
+          "Who the guest is, what the experience should feel like, and how the program will earn revenue",
+          "Which allocated wines the market can provide",
+          "How many selections the cellar can hold"
+        ],
+        "answer": 0,
+        "explanation": "Everything that follows, from the wine list to spirits purchasing to non-alcoholic offerings, flows from those foundational decisions."
+      },
+      {
+        "prompt": "Why should the cocktail program reflect the wine program's philosophy?",
+        "options": [
+          "It lowers the cost of spirits",
+          "Coherence across categories creates a unified identity guests recognize and trust",
+          "It lets the bar and the sommeliers share recipes"
+        ],
+        "answer": 1,
+        "explanation": "If the wine program emphasizes artisanal producers, the cocktail program should reflect similar values through house-made ingredients and craft spirits."
+      },
+      {
+        "prompt": "When should POS, inventory, and digital wine list decisions be made?",
+        "options": [
+          "After the program is running smoothly",
+          "When the first problems appear",
+          "In the strategy phase, before launch"
+        ],
+        "answer": 2,
+        "explanation": "Choosing these tools after the program is running creates disruption and data gaps that hinder informed management."
+      }
+    ]
+  },
+  "tryThisWeek": {
+    "eyebrow": "Take it to your program",
+    "title": "Three things to try this week",
+    "items": [
+      "Write two sentences: who your guest is, and what the beverage experience should feel like",
+      "Pull last month's revenue and cost of goods for each category, and compare them with your targets",
+      "Visit two nearby competitors and note one gap your program could fill"
+    ]
+  }
+}

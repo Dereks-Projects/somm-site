@@ -13,6 +13,7 @@ import CompareSwitch from '../../../../components/lesson/CompareSwitch';
 import FlashCards from '../../../../components/lesson/FlashCards';
 import OrderSteps from '../../../../components/lesson/OrderSteps';
 import PriceIt from '../../../../components/lesson/PriceIt';
+import Calculator from '../../../../components/lesson/Calculator';
 import CallSequence from '../../../../components/lesson/CallSequence';
 import Scenario from '../../../../components/lesson/Scenario';
 import QuickCheck from '../../../../components/lesson/QuickCheck';
@@ -111,6 +112,12 @@ export default async function ClassPage({ params }) {
   // The rich blocks that follow a given numbered section, in a fixed order.
   const renderBlocksAfter = (sectionNumber) => (
     <>
+      {/* Numbers first, so any interpretation box that follows can build on them */}
+      {blocks.calculators
+        ?.filter((calculator) => calculator.afterSection === sectionNumber)
+        .map((calculator) => (
+          <Calculator key={calculator.kind} calc={calculator} />
+        ))}
       {blocks.toggleBuilder?.afterSection === sectionNumber && (
         <ToggleBuilder builder={blocks.toggleBuilder} />
       )}

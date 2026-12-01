@@ -2,7 +2,8 @@
 // "Build a Chardonnay" style block: the reader flips winemaking choices and
 // the glass, style name, tasting notes, and texture line update to match.
 // An optional footnote sits under the result (for example, to flag a
-// simplification).
+// simplification). The result's label reads "In the glass" unless the block
+// file sets resultLabel (for example, "Diagnosis" when the result is not a wine).
 // Everything shown comes from the lesson JSON (see lib/lessonBlocks.js).
 
 'use client';
@@ -50,7 +51,7 @@ export default function ToggleBuilder({ builder }) {
                 />
               )}
               <div className={styles.resultTitle}>
-                <span className={styles.resultLabel}>In the glass</span>
+                <span className={styles.resultLabel}>{builder.resultLabel}</span>
                 {heading && <span className={styles.styleName}>{heading}</span>}
               </div>
             </div>

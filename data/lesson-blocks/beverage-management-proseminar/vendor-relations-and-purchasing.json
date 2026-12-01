@@ -1,0 +1,171 @@
+{
+  "fileLocation": "data/lesson-blocks/beverage-management-proseminar/vendor-relations-and-purchasing.json",
+  "lessonSlug": "vendor-relations-and-purchasing",
+  "summary": "How the distribution system works, how to negotiate and earn allocations, and how to plan purchasing so the program holds steady when supply does not.",
+  "calculators": [
+    {
+      "kind": "deal",
+      "afterSection": 2,
+      "eyebrow": "Run the numbers",
+      "title": "Run the deal",
+      "intro": "Volume commitments are the most common negotiation lever. Before you say yes, see what the deal saves and what it ties up.",
+      "values": {
+        "monthlySales": 24,
+        "quantity": 120,
+        "regularCost": 18,
+        "dealCost": 15
+      },
+      "note": "A volume commitment should match the program's actual needs. Overstocking to meet a quota negotiated for price alone turns savings into cash and cellar space the program cannot use."
+    }
+  ],
+  "callSequence": {
+    "afterSection": 2,
+    "eyebrow": "Your call",
+    "title": "Across the table",
+    "intro": "Two conversations with the same distributor rep. Both come down to trust.",
+    "calls": [
+      {
+        "label": "The allocation",
+        "prompt": "Your rep has a few bottles of a highly sought, allocated wine for the market. You want them for your list. What gives you the best chance?",
+        "choices": [
+          {
+            "text": "Ask for the allocation and promise to buy more later",
+            "correct": false,
+            "feedback": "Requesting allocated wines while ignoring the rest of the portfolio is a common and transparent mistake. Showing your support and your plan is the better call."
+          },
+          {
+            "text": "Show how you support their portfolio, and how you will present the wine: staff education, list placement, and hand-selling",
+            "correct": true,
+            "feedback": "Allocations go to accounts that order reliably, support the broader portfolio, and present allocated products with care."
+          },
+          {
+            "text": "Mention that another distributor is courting your account",
+            "correct": false,
+            "feedback": "Pressure erodes goodwill. Showing your support and your plan is the better call."
+          }
+        ]
+      },
+      {
+        "label": "The invoice",
+        "prompt": "Month-end is tight, and a large invoice from your best distributor is due Friday. What do you do?",
+        "choices": [
+          {
+            "text": "Pay it next month, since they will understand",
+            "correct": false,
+            "feedback": "Accounts that pay late lose priority, regardless of volume. Paying within terms is the better call."
+          },
+          {
+            "text": "Pay part of it now without telling them",
+            "correct": false,
+            "feedback": "Surprises create administrative burden and financial risk for the distributor. Paying within terms is the better call."
+          },
+          {
+            "text": "Pay it within terms, and manage the payment relationship as carefully as the product relationship",
+            "correct": true,
+            "feedback": "Accounts that pay within terms, or early, earn preferential treatment in allocations and during supply disruptions."
+          }
+        ]
+      }
+    ]
+  },
+  "orderSteps": {
+    "afterSection": 3,
+    "eyebrow": "Put it in order",
+    "title": "Build your par standard",
+    "intro": "There is no universal par formula. At the director level, par is built from demand and written into a standard the team follows. Tap the steps in order.",
+    "steps": [
+      {
+        "text": "Pull the sales history for each item",
+        "why": "Par starts with actual sales velocity, not arbitrary round numbers."
+      },
+      {
+        "text": "Compare week over week, month over month, quarter over quarter, and year over year",
+        "why": "Each view shows a different part of demand: this week's pace, the season, and the long trend."
+      },
+      {
+        "text": "Adjust for the purchasing calendar: seasons, menu changes, holidays, and events",
+        "why": "Demand shifts with the calendar, and the par should move ahead of it."
+      },
+      {
+        "text": "Account for delivery frequency and lead time",
+        "why": "A wine delivered weekly needs less on hand than one shipped from overseas, which can take weeks or months."
+      },
+      {
+        "text": "Write the par into the team's standard",
+        "why": "A written standard means everyone orders the same way, whether or not the director is in the building."
+      },
+      {
+        "text": "Review the standard on a set schedule",
+        "why": "Demand moves, and the standard moves with it."
+      }
+    ]
+  },
+  "scenario": {
+    "eyebrow": "Your call",
+    "title": "Put it to work",
+    "intro": "Reading builds knowledge. Choosing builds judgment.",
+    "prompt": "A new tariff will raise the cost of your best-selling by-the-glass white next month. What do you do?",
+    "choices": [
+      {
+        "text": "Keep pouring it and absorb the higher cost",
+        "correct": false,
+        "feedback": "Your highest-volume glass would carry a rising pour cost every night. Moving to the backup you planned for is the better call."
+      },
+      {
+        "text": "Buy as much as you can store before the increase",
+        "correct": false,
+        "feedback": "Stocking up ties up cash and cellar space, and it only delays the problem. Moving to the backup you planned for is the better call."
+      },
+      {
+        "text": "Move to the backup selection you identified for that position, and plan the change with your team and your rep",
+        "correct": true,
+        "feedback": "Backup selections for key list positions, and relationships with more than one distributor, keep a program steady when supply or cost changes with little notice."
+      }
+    ]
+  },
+  "quickCheck": {
+    "eyebrow": "Quick check",
+    "title": "Three questions",
+    "questions": [
+      {
+        "prompt": "In the three-tier system, where does a restaurant buy its wine?",
+        "options": [
+          "Directly from the winery",
+          "From a licensed distributor",
+          "From an importer's retail shop"
+        ],
+        "answer": 1,
+        "explanation": "Producers sell to distributors, and distributors sell to restaurants and retailers. In most markets, the distributor is a mandatory intermediary."
+      },
+      {
+        "prompt": "What do specialty distributors often offer that large houses may not?",
+        "options": [
+          "Curated portfolios and deeper product knowledge",
+          "The lowest prices in the market",
+          "Faster delivery to every account"
+        ],
+        "answer": 0,
+        "explanation": "A well-managed purchasing strategy uses both: major distributors for core needs, and specialty houses for the selections that give the program personality."
+      },
+      {
+        "prompt": "How should tasting appointments with distributor reps be treated?",
+        "options": [
+          "As casual social visits",
+          "As optional once the list is full",
+          "As professional obligations, using the same systematic evaluation as any tasting"
+        ],
+        "answer": 2,
+        "explanation": "A structured tasting keeps purchasing decisions based on what is in the glass rather than the sales narrative."
+      }
+    ]
+  },
+  "tryThisWeek": {
+    "eyebrow": "Take it to your program",
+    "title": "Three things to try this week",
+    "items": [
+      "Pull year-over-year sales for your ten best-selling wines, and compare them with your current pars",
+      "Name a backup selection for every by-the-glass position",
+      "Check how many invoices were paid within terms last quarter"
+    ]
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "fileLocation": "data/lesson-blocks/beverage-management-proseminar/financial-acumen-and-cost-control.json",
+  "lessonSlug": "financial-acumen-and-cost-control",
+  "summary": "How to read a beverage P&L, calculate and manage pour cost, find the story in variance, and build a budget leadership can trust.",
+  "calculators": [
+    {
+      "kind": "pnl",
+      "afterSection": 1,
+      "eyebrow": "Run the numbers",
+      "title": "Read the P&L",
+      "intro": "Start with one month of beverage numbers. Change any line and follow it all the way to what the program contributes.",
+      "values": {
+        "revenue": 100000,
+        "cogs": 22000,
+        "labor": 18000,
+        "other": 5000
+      },
+      "note": "Other expenses include promotions, breakage and spoilage, equipment, and technology. Each one is a line the director can influence."
+    },
+    {
+      "kind": "month",
+      "afterSection": 2,
+      "eyebrow": "Run the numbers",
+      "title": "Run the month",
+      "intro": "Pour cost counts what was consumed, not what was purchased. Enter a month's counts and compare actual pour cost with theoretical.",
+      "values": {
+        "opening": 40000,
+        "purchases": 26000,
+        "closing": 42000,
+        "revenue": 100000,
+        "theoretical": 22
+      },
+      "note": "Theoretical pour cost is what the numbers should be, based on what was sold at menu prices. Actual pour cost comes from physical inventory. The difference is variance."
+    }
+  ],
+  "toggleBuilder": {
+    "afterSection": 2,
+    "eyebrow": "Try it",
+    "title": "Diagnose the variance",
+    "intro": "Variance analysis is one of the most powerful diagnostic tools a director has. Set what the month showed and read the diagnosis.",
+    "resultLabel": "Diagnosis",
+    "controls": [
+      {
+        "id": "variance",
+        "label": "Variance",
+        "options": [
+          {
+            "id": "low",
+            "label": "Low",
+            "notes": [
+              "Low variance"
+            ],
+            "line": "Low variance means the counts match what was sold."
+          },
+          {
+            "id": "high",
+            "label": "High",
+            "notes": [
+              "High variance"
+            ],
+            "line": "High variance points to over-pouring, spoilage, breakage, theft, or comps and spills that were not documented."
+          }
+        ]
+      },
+      {
+        "id": "pourCost",
+        "label": "Pour cost against target",
+        "options": [
+          {
+            "id": "onTarget",
+            "label": "On target",
+            "notes": [
+              "On target"
+            ],
+            "line": "Pour cost is within the target range."
+          },
+          {
+            "id": "high",
+            "label": "Above target",
+            "notes": [
+              "Above target"
+            ],
+            "line": "Pour cost is above the target range."
+          }
+        ]
+      }
+    ],
+    "styles": [
+      {
+        "when": {
+          "variance": "high"
+        },
+        "name": "An operations problem"
+      },
+      {
+        "when": {
+          "pourCost": "high"
+        },
+        "name": "A purchasing or pricing problem"
+      },
+      {
+        "when": {},
+        "name": "On track"
+      }
+    ],
+    "footnote": "The lesson's rule: high variance is a controllable operations problem, and low variance with high pour cost is a purchasing or pricing problem. Each diagnosis calls for a different response."
+  },
+  "quickCheck": {
+    "eyebrow": "Quick check",
+    "title": "Three questions",
+    "questions": [
+      {
+        "prompt": "What does a beverage cost of goods of 22 percent mean?",
+        "options": [
+          "22 cents of every revenue dollar went to purchasing the product",
+          "The program earned a 22 percent profit",
+          "22 percent of the inventory was sold"
+        ],
+        "answer": 0,
+        "explanation": "Cost of goods is expressed as a percentage of revenue. The other 78 cents is gross profit, which covers labor and overhead."
+      },
+      {
+        "prompt": "Which counts toward the cost of goods consumed?",
+        "options": [
+          "Every bottle purchased this month",
+          "Product sold, wasted, spilled, comped, or otherwise depleted",
+          "Only the bottles opened at the bar"
+        ],
+        "answer": 1,
+        "explanation": "Beverages purchased but sitting in storage have not yet become a cost of goods sold."
+      },
+      {
+        "prompt": "Once approved, what does the annual budget become?",
+        "options": [
+          "A forecast to revisit next year",
+          "A limit on purchasing only",
+          "The benchmark actual performance is measured against each month"
+        ],
+        "answer": 2,
+        "explanation": "The director must be ready to explain variances and present corrective action plans when performance moves away from plan."
+      }
+    ]
+  },
+  "tryThisWeek": {
+    "eyebrow": "Take it to your program",
+    "title": "Three things to try this week",
+    "items": [
+      "Read last month's beverage P&L line by line, and explain every variance from budget",
+      "Calculate last month's pour cost from opening inventory, purchases, closing inventory, and revenue",
+      "Compare actual and theoretical pour cost for one category, and write down what the difference tells you"
+    ]
+  }
+}
