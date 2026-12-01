@@ -1,0 +1,107 @@
+{
+  "fileLocation": "data/lesson-blocks/the-sommelier-position/the-role-of-the-sommelier.json",
+  "lessonSlug": "the-role-of-the-sommelier",
+  "summary": "What a sommelier does, why the position exists, and how servant leadership and technology shape the modern role.",
+  "flashCards": {
+    "afterSection": 1,
+    "eyebrow": "Flash cards",
+    "title": "The job in five parts",
+    "intro": "Tap a part of the job. One card each, in the words of this lesson.",
+    "chooseLabel": "Choose a part of the job",
+    "cards": [
+      {
+        "name": "Wine list creation and management",
+        "tag": "The list",
+        "text": "Keeping pricing, availability, and vintages current, so a guest is never offered a wine that is out of stock."
+      },
+      {
+        "name": "Cellar inventory and purchasing",
+        "tag": "The cellar",
+        "text": "Tracking cellar holdings, flagging reorder points, and using cost reports to make purchasing decisions."
+      },
+      {
+        "name": "Staff education and training",
+        "tag": "The team",
+        "text": "In larger operations, managing and mentoring a team of assistant sommeliers and wine stewards is a core function of the role."
+      },
+      {
+        "name": "Tableside wine service",
+        "tag": "The floor",
+        "text": "The guest who asks for something red and not too heavy deserves the same attention as the collector requesting a specific Burgundy producer and vintage."
+      },
+      {
+        "name": "Beverage program oversight",
+        "tag": "The program",
+        "text": "Increasingly, the role oversees spirits, beer, and non-alcoholic offerings, and it often reports to the food and beverage director or general manager."
+      }
+    ]
+  },
+  "scenario": {
+    "eyebrow": "Floor call",
+    "title": "Put it to work",
+    "intro": "Reading builds knowledge. Choosing builds judgment.",
+    "prompt": "A guest asks their server for a wine to pair with their entrée. The server is struggling to answer and looks your way. What do you do?",
+    "choices": [
+      {
+        "text": "Step in and walk the guest through the pairing yourself",
+        "correct": false,
+        "feedback": "Stepping in to show what you know undercuts the server. Providing the answer in a way that builds the server's confidence is the better call."
+      },
+      {
+        "text": "Let the server work it out so they learn",
+        "correct": false,
+        "feedback": "Leaving the server to struggle leaves the guest waiting too. Providing the answer in a way that builds the server's confidence is the better call."
+      },
+      {
+        "text": "Provide the answer in a way that builds the server's confidence and keeps them the guest's point of contact",
+        "correct": true,
+        "feedback": "Servant leadership means removing obstacles so the people around you succeed. The guest gets the answer, and the server keeps the guest's trust."
+      }
+    ]
+  },
+  "quickCheck": {
+    "eyebrow": "Quick check",
+    "title": "Three questions",
+    "questions": [
+      {
+        "prompt": "What was the sommelier's original purpose, which has never changed?",
+        "options": [
+          "Stewardship: acquiring, storing, and serving wine with care",
+          "Training the kitchen staff",
+          "Managing the dining room's reservations"
+        ],
+        "answer": 0,
+        "explanation": "The scope of the position has expanded dramatically, but that foundational purpose has never changed."
+      },
+      {
+        "prompt": "Every decision a sommelier makes should begin and end with which question?",
+        "options": [
+          "What will sell best tonight?",
+          "What does the guest need right now?",
+          "What would impress the table?"
+        ],
+        "answer": 1,
+        "explanation": "At its foundation, this is a service position rooted in servant leadership."
+      },
+      {
+        "prompt": "Why must a modern sommelier be fluent in point-of-sale and inventory systems?",
+        "options": [
+          "Guests ask which systems the restaurant uses",
+          "They replace the need for wine knowledge",
+          "A sommelier who cannot navigate them creates friction in an operation that depends on speed and accuracy"
+        ],
+        "answer": 2,
+        "explanation": "Technology serves the sommelier the same way wine knowledge does: as a tool that enables better hospitality."
+      }
+    ]
+  },
+  "tryThisWeek": {
+    "eyebrow": "Take it to the floor",
+    "title": "Three things to try on your next shift",
+    "items": [
+      "Before each table tonight, ask yourself what the guest needs right now",
+      "When a server comes to you for help, give the answer in a way that keeps them the guest's point of contact",
+      "Learn one feature of your inventory or point-of-sale system that you have not used yet"
+    ]
+  }
+}

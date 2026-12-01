@@ -1,0 +1,205 @@
+{
+  "fileLocation": "data/lesson-blocks/the-sommelier-position/tasting-methodology-and-palate-development.json",
+  "lessonSlug": "tasting-methodology-and-palate-development",
+  "summary": "How to taste with a system, deduce a wine from what is in the glass, and build the sensory memory that makes both faster.",
+  "toggleBuilder": {
+    "afterSection": 2,
+    "eyebrow": "Try it",
+    "title": "Deduce the grape",
+    "intro": "Start from the lesson's red: pale ruby, high acidity, and red fruit. The pool is Pinot Noir, Nebbiolo, Grenache, and Gamay. Change one observation at a time and watch the conclusion narrow.",
+    "controls": [
+      {
+        "id": "tannin",
+        "label": "Tannin",
+        "options": [
+          {
+            "id": "lowModerate",
+            "label": "Low to moderate",
+            "notes": [
+              "Low to moderate tannin"
+            ],
+            "line": "Low to moderate tannin keeps Pinot Noir, Grenache, and Gamay in play."
+          },
+          {
+            "id": "high",
+            "label": "High",
+            "notes": [
+              "High tannin"
+            ],
+            "line": "High tannin outweighs every other clue here. In this pool, it points to Nebbiolo."
+          }
+        ]
+      },
+      {
+        "id": "alcohol",
+        "label": "Alcohol",
+        "options": [
+          {
+            "id": "moderate",
+            "label": "Moderate",
+            "notes": [
+              "Moderate alcohol"
+            ],
+            "line": "Moderate alcohol argues against a warm New World site."
+          },
+          {
+            "id": "high",
+            "label": "High",
+            "notes": [
+              "High alcohol"
+            ],
+            "line": "High alcohol points to a warm site."
+          }
+        ]
+      },
+      {
+        "id": "fruit",
+        "label": "Fruit and earth",
+        "options": [
+          {
+            "id": "cherryForestFloor",
+            "label": "Cherry with forest floor",
+            "notes": [
+              "Cherry",
+              "Forest floor"
+            ],
+            "line": "Cherry fruit with forest floor notes points strongly toward Pinot Noir."
+          },
+          {
+            "id": "redFruit",
+            "label": "Red fruit, little earth",
+            "notes": [
+              "Raspberry"
+            ],
+            "line": "Red fruit with little earth points away from Pinot Noir."
+          }
+        ]
+      }
+    ],
+    "styles": [
+      {
+        "when": {
+          "tannin": "high"
+        },
+        "name": "Nebbiolo"
+      },
+      {
+        "when": {
+          "alcohol": "moderate",
+          "fruit": "cherryForestFloor"
+        },
+        "name": "Pinot Noir from Burgundy"
+      },
+      {
+        "when": {
+          "alcohol": "high",
+          "fruit": "cherryForestFloor"
+        },
+        "name": "Pinot Noir from a warm New World site"
+      },
+      {
+        "when": {
+          "alcohol": "moderate",
+          "fruit": "redFruit"
+        },
+        "name": "Gamay"
+      },
+      {
+        "when": {
+          "alcohol": "high",
+          "fruit": "redFruit"
+        },
+        "name": "Grenache"
+      }
+    ],
+    "footnote": "A simplified grid built on the lesson's example. A real blind tasting weighs every observation together."
+  },
+  "flashCards": {
+    "afterSection": 3,
+    "eyebrow": "Flash cards",
+    "title": "Signature markers",
+    "intro": "Tap a wine. One marker each, in the words of this lesson.",
+    "chooseLabel": "Choose a wine",
+    "cards": [
+      {
+        "name": "Aged Riesling",
+        "tag": "White wine",
+        "notes": [
+          "Petrol"
+        ],
+        "text": "The petrol note is a signature of aged Riesling, and aroma kits include a reference standard for it."
+      },
+      {
+        "name": "Northern Rhône Syrah",
+        "tag": "Red wine",
+        "notes": [
+          "Violet",
+          "Black pepper"
+        ],
+        "text": "Violet and black pepper together are a signature of Syrah from the Northern Rhône."
+      },
+      {
+        "name": "Left Bank Bordeaux",
+        "tag": "Red wine",
+        "notes": [
+          "Graphite"
+        ],
+        "text": "Graphite minerality is a signature of Left Bank Bordeaux."
+      },
+      {
+        "name": "Cabernet Franc",
+        "tag": "Red wine",
+        "notes": [
+          "Pyrazine",
+          "Green bell pepper"
+        ],
+        "text": "Smell the reference standard for pyrazine, then find it in a Cabernet Franc. The connection speeds recognition in future tastings."
+      }
+    ]
+  },
+  "quickCheck": {
+    "eyebrow": "Quick check",
+    "title": "Three questions",
+    "questions": [
+      {
+        "prompt": "Where do secondary aromas come from?",
+        "options": [
+          "Winemaking processes such as yeast, oak, and malolactic fermentation",
+          "The grape variety itself",
+          "Aging in the bottle"
+        ],
+        "answer": 0,
+        "explanation": "Primary aromas come from the grape variety, secondary aromas from winemaking, and tertiary aromas from aging."
+      },
+      {
+        "prompt": "Why complete tasting grids in writing?",
+        "options": [
+          "It is faster than tasting mentally",
+          "Writing forces precision and creates a record that tracks improvement",
+          "It replaces tasting with peers"
+        ],
+        "answer": 1,
+        "explanation": "The discipline of committing observations to paper forces precision and shows your progress over time."
+      },
+      {
+        "prompt": "Early in your development, how should you taste?",
+        "options": [
+          "Deeply, in a few favorite categories",
+          "Mostly prestige wines",
+          "Broadly, across as many regions, varieties, and vintages as you can"
+        ],
+        "answer": 2,
+        "explanation": "Establish a wide foundation before specializing. Tasting simple Muscadet alongside grand cru Burgundy builds a more complete palate."
+      }
+    ]
+  },
+  "tryThisWeek": {
+    "eyebrow": "Take it to the floor",
+    "title": "Three things to try on your next shift",
+    "items": [
+      "Taste one wine from your by-the-glass list and complete the full grid in writing",
+      "Taste one wine blind with a colleague and write your conclusion before the reveal",
+      "Taste a category you usually skip"
+    ]
+  }
+}

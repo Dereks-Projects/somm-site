@@ -21,9 +21,12 @@ import introCourseGreatProducers from './introduction-to-wine/intro-course-great
 import introCourseMoreChardonnay from './introduction-to-wine/intro-course-more-chardonnay.json';
 import introCourseMorePinotNoir from './introduction-to-wine/intro-course-more-pinotnoir.json';
 import introCourseBordeauxGrapes from './introduction-to-wine/intro-course-bordeaux-grapes.json';
+import theRoleOfTheSommelier from './the-sommelier-position/the-role-of-the-sommelier.json';
 import wineServiceFundamentals from './the-sommelier-position/wine-service-fundamentals.json';
 import buildingAndManagingAWineList from './the-sommelier-position/building-and-managing-a-wine-list.json';
 import tablesideMannerAndGuestRelations from './the-sommelier-position/tableside-manner-and-guest-relations.json';
+import tastingMethodologyAndPalateDevelopment from './the-sommelier-position/tasting-methodology-and-palate-development.json';
+import certificationAndCareerDevelopment from './the-sommelier-position/certification-and-career-development.json';
 
 const LESSON_BLOCKS = {
   'introduction-to-wine': {
@@ -38,9 +41,12 @@ const LESSON_BLOCKS = {
     'intro-course-bordeaux-grapes': introCourseBordeauxGrapes,
   },
   'the-sommelier-position': {
+    'the-role-of-the-sommelier': theRoleOfTheSommelier,
     'wine-service-fundamentals': wineServiceFundamentals,
     'building-and-managing-a-wine-list': buildingAndManagingAWineList,
     'tableside-manner-and-guest-relations': tablesideMannerAndGuestRelations,
+    'tasting-methodology-and-palate-development': tastingMethodologyAndPalateDevelopment,
+    'certification-and-career-development': certificationAndCareerDevelopment,
   },
 };
 

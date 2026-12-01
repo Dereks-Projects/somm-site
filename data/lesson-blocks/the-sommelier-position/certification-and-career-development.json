@@ -1,0 +1,97 @@
+{
+  "fileLocation": "data/lesson-blocks/the-sommelier-position/certification-and-career-development.json",
+  "lessonSlug": "certification-and-career-development",
+  "summary": "How to build a study practice that lasts a career, use AI as a professional tool, and grow from the floor into beverage leadership.",
+  "orderSteps": {
+    "afterSection": 3,
+    "eyebrow": "Put it in order",
+    "title": "The path to leadership",
+    "intro": "Tap the roles in the order a career typically moves through them. Each one shows what it adds once it is in place.",
+    "steps": [
+      {
+        "text": "Wine steward, assistant sommelier, or backwaiter",
+        "why": "Essential floor experience: service mechanics, guest interactions, and the stamina and composure that nightly service demands."
+      },
+      {
+        "text": "Sommelier",
+        "why": "Business fluency begins: reading a profit and loss statement and pricing a bottle and a glass with intention."
+      },
+      {
+        "text": "Head sommelier",
+        "why": "Success depends more and more on the growth of the people around you, from the server who gains confidence to the assistant who earns a promotion."
+      },
+      {
+        "text": "Wine director or beverage director",
+        "why": "Purchasing budgets that can reach into the millions, cellar operations across outlets, staff training, distributor negotiations, and the property's food and beverage strategy."
+      }
+    ]
+  },
+  "scenario": {
+    "eyebrow": "Floor call",
+    "title": "Put it to work",
+    "intro": "Reading builds knowledge. Choosing builds judgment.",
+    "prompt": "You use an AI assistant to draft list descriptions for six new wines. One description names a vintage you do not carry. What do you do?",
+    "choices": [
+      {
+        "text": "Correct that vintage and publish the other five as written",
+        "correct": false,
+        "feedback": "If one fact was wrong, others may be too. Checking every fact against a reliable source is the better call."
+      },
+      {
+        "text": "Check every fact in all six against the producer, the importer, or the official regulations before publishing",
+        "correct": true,
+        "feedback": "AI tools can state incorrect information with complete confidence. Verification is the professional habit that matters most."
+      },
+      {
+        "text": "Stop using AI for the list and write everything yourself",
+        "correct": false,
+        "feedback": "The draft still saved time. Keeping the tool and checking every fact against a reliable source is the better call."
+      }
+    ]
+  },
+  "quickCheck": {
+    "eyebrow": "Quick check",
+    "title": "Three questions",
+    "questions": [
+      {
+        "prompt": "What turns nightly work into a curriculum?",
+        "options": [
+          "Noting after service what worked, what missed, and what exposed a gap, then returning to it in study",
+          "Working extra shifts",
+          "Studying in bursts before a deadline"
+        ],
+        "answer": 0,
+        "explanation": "A few minutes after service, revisited during study, turns nightly work into a curriculum no classroom can match."
+      },
+      {
+        "prompt": "What should never go into an outside AI tool without the operation's approval and a clear policy?",
+        "options": [
+          "Your own tasting notes",
+          "Guest names, preferences, and personal details",
+          "A distributor's public portfolio"
+        ],
+        "answer": 1,
+        "explanation": "Guest information from reservation and CRM systems deserves particular protection."
+      },
+      {
+        "prompt": "What by-the-glass cost do strong operators typically run?",
+        "options": [
+          "5 to 10 percent",
+          "50 to 60 percent",
+          "20 to 30 percent"
+        ],
+        "answer": 2,
+        "explanation": "Strong operators typically run a by-the-glass cost between 20 and 30 percent, depending on the type and style of the outlet."
+      }
+    ]
+  },
+  "tryThisWeek": {
+    "eyebrow": "Take it to the floor",
+    "title": "Three things to try on your next shift",
+    "items": [
+      "After tonight's service, write down one moment that taught you something, and return to it this week",
+      "Ask an AI assistant to quiz you on one region, then check its answers against a reliable source",
+      "Teach one thing you learned this month at your next pre-shift"
+    ]
+  }
+}
