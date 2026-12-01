@@ -1,0 +1,134 @@
+{
+  "fileLocation": "data/lesson-blocks/the-sommelier-position/tableside-manner-and-guest-relations.json",
+  "lessonSlug": "tableside-manner-and-guest-relations",
+  "summary": "How to read a table, make a recommendation that fits, and recover when a wine misses.",
+  "flashCards": {
+    "afterSection": 1,
+    "eyebrow": "Flash cards",
+    "title": "What the table is telling you",
+    "intro": "Tap a signal. One card each, in the words of this lesson.",
+    "chooseLabel": "Choose a signal",
+    "cards": [
+      {
+        "name": "Deep in conversation",
+        "tag": "Body language",
+        "text": "They do not want an extended presentation that interrupts their evening. Keep it brief and confident."
+      },
+      {
+        "name": "Uncertain with the list",
+        "tag": "Body language",
+        "text": "A guest holding the list with visible uncertainty is asking for guidance and reassurance."
+      },
+      {
+        "name": "“You choose for us”",
+        "tag": "The host",
+        "text": "An expression of trust. They want confident execution, not a consultation."
+      },
+      {
+        "name": "A special occasion",
+        "tag": "The reservation",
+        "text": "A note about a celebration is an opportunity to enhance it."
+      },
+      {
+        "name": "A returning regular",
+        "tag": "The reservation",
+        "text": "Remember their preferences and build on past selections. That attention creates loyalty."
+      }
+    ]
+  },
+  "callSequence": {
+    "afterSection": 3,
+    "eyebrow": "Floor call",
+    "title": "One table, start to finish",
+    "intro": "Two calls at the same table. The second builds on the first.",
+    "calls": [
+      {
+        "label": "Find the budget",
+        "prompt": "A couple is celebrating an anniversary. The host wants a red but hesitates over the prices. How do you find the budget?",
+        "choices": [
+          {
+            "text": "Point to a section of the list and ask if that range feels right",
+            "correct": true,
+            "feedback": "Pointing to a range, or offering two bottles at different prices, lets the guest set the budget without saying it out loud."
+          },
+          {
+            "text": "Ask, “What would you like to spend tonight?”",
+            "correct": false,
+            "feedback": "Many guests are uncomfortable naming a budget. Pointing to a range on the list is the better call."
+          },
+          {
+            "text": "Suggest the most expensive bottle to match the occasion",
+            "correct": false,
+            "feedback": "That pushes past their comfort zone before you know it. Pointing to a range on the list is the better call."
+          }
+        ]
+      },
+      {
+        "label": "Make it specific",
+        "prompt": "They like the range you pointed to, and they have both ordered the rosemary lamb. How do you present your recommendation?",
+        "choices": [
+          {
+            "text": "“This one is really good.”",
+            "correct": false,
+            "feedback": "That could describe any bottle. Tie the wine to their table instead."
+          },
+          {
+            "text": "“Its weight matches the lamb, and its dark fruit will meet the rosemary.”",
+            "correct": true,
+            "feedback": "Specific reasons tied to the dishes they ordered show the recommendation is tailored, not generic."
+          },
+          {
+            "text": "Walk them through the producer's history and the vineyard's soils",
+            "correct": false,
+            "feedback": "A lecture puts your enthusiasm ahead of their evening. One specific reason tied to the food is the better call."
+          }
+        ]
+      }
+    ]
+  },
+  "quickCheck": {
+    "eyebrow": "Quick check",
+    "title": "Three questions",
+    "questions": [
+      {
+        "prompt": "A table is deep in animated conversation. What do they need from you?",
+        "options": [
+          "A brief, confident visit",
+          "A full tour of the list",
+          "Nothing at all"
+        ],
+        "answer": 0,
+        "explanation": "A table deep in conversation does not want an extended presentation that interrupts their evening."
+      },
+      {
+        "prompt": "What should you ask a guest who seems overwhelmed by the list?",
+        "options": [
+          "Which grape varieties they prefer",
+          "What they usually enjoy drinking, even outside of wine",
+          "What their budget is"
+        ],
+        "answer": 1,
+        "explanation": "It gives you a starting point without making them feel tested."
+      },
+      {
+        "prompt": "When does an upsell belong at the table?",
+        "options": [
+          "Whenever the check is low",
+          "Only for regular guests",
+          "When the upgrade genuinely improves the pairing or the experience"
+        ],
+        "answer": 2,
+        "explanation": "If the upgrade does not serve the guest, it should not be attempted. Trust broken by a sales tactic is hard to rebuild."
+      }
+    ]
+  },
+  "tryThisWeek": {
+    "eyebrow": "Take it to the floor",
+    "title": "Three things to try on your next shift",
+    "items": [
+      "Before you approach each table, name one thing its body language tells you",
+      "Give every recommendation tonight one specific reason tied to the food",
+      "Offer two bottles at different prices and let the guest's answer set the range"
+    ]
+  }
+}

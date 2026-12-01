@@ -21,6 +21,9 @@ import introCourseGreatProducers from './introduction-to-wine/intro-course-great
 import introCourseMoreChardonnay from './introduction-to-wine/intro-course-more-chardonnay.json';
 import introCourseMorePinotNoir from './introduction-to-wine/intro-course-more-pinotnoir.json';
 import introCourseBordeauxGrapes from './introduction-to-wine/intro-course-bordeaux-grapes.json';
+import wineServiceFundamentals from './the-sommelier-position/wine-service-fundamentals.json';
+import buildingAndManagingAWineList from './the-sommelier-position/building-and-managing-a-wine-list.json';
+import tablesideMannerAndGuestRelations from './the-sommelier-position/tableside-manner-and-guest-relations.json';
 
 const LESSON_BLOCKS = {
   'introduction-to-wine': {
@@ -33,6 +36,11 @@ const LESSON_BLOCKS = {
     'intro-course-more-chardonnay': introCourseMoreChardonnay,
     'intro-course-more-pinotnoir': introCourseMorePinotNoir,
     'intro-course-bordeaux-grapes': introCourseBordeauxGrapes,
+  },
+  'the-sommelier-position': {
+    'wine-service-fundamentals': wineServiceFundamentals,
+    'building-and-managing-a-wine-list': buildingAndManagingAWineList,
+    'tableside-manner-and-guest-relations': tablesideMannerAndGuestRelations,
   },
 };
 

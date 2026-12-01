@@ -1,0 +1,143 @@
+{
+  "fileLocation": "data/lesson-blocks/the-sommelier-position/building-and-managing-a-wine-list.json",
+  "lessonSlug": "building-and-managing-a-wine-list",
+  "summary": "How to build a wine list that fits the room, price it with intention, and keep it fresh with the seasons and the kitchen.",
+  "compareSwitch": {
+    "afterSection": 1,
+    "eyebrow": "Compare",
+    "title": "Fit the list to the room",
+    "intro": "The key principle is alignment: the list should feel like it belongs in the restaurant where it lives.",
+    "cards": [
+      {
+        "name": "Steakhouse",
+        "headline": "Depth in big reds",
+        "notes": [
+          "Napa Valley Cabernet",
+          "Bordeaux"
+        ],
+        "footnote": "Matches both the cuisine and the clientele's expectations."
+      },
+      {
+        "name": "Neighborhood seafood restaurant",
+        "headline": "Crisp and accessible",
+        "notes": [
+          "Crisp whites",
+          "Rosés",
+          "Lighter reds"
+        ],
+        "footnote": "Pairs naturally with the menu, at price points regular guests come back for."
+      },
+      {
+        "name": "Tasting-menu restaurant",
+        "headline": "Built for discovery",
+        "notes": [
+          "Lesser-known regions and producers"
+        ],
+        "footnote": "Mirrors the chef's creative ambition."
+      }
+    ]
+  },
+  "priceIt": {
+    "afterSection": 2,
+    "eyebrow": "Price it",
+    "title": "Price a bottle and a glass",
+    "intro": "Enter a cost and a price, or tap a cost percentage or a multiplier. Every result shows the cost percentage and the markup side by side.",
+    "bottle": {
+      "cost": 50,
+      "price": 200,
+      "targets": [
+        20,
+        30,
+        40,
+        50
+      ],
+      "multipliers": [
+        1.5,
+        2,
+        3,
+        4
+      ]
+    },
+    "glass": {
+      "cost": 25,
+      "price": 25,
+      "pours": [
+        4,
+        5
+      ],
+      "targets": [
+        20,
+        25,
+        30
+      ]
+    }
+  },
+  "scenario": {
+    "eyebrow": "Floor call",
+    "title": "Put it to work",
+    "intro": "Reading builds knowledge. Choosing builds judgment.",
+    "prompt": "Your list applies a 4x markup to every bottle. A regular guest points out that a bottle costing you $200 lists at $800. What do you change?",
+    "choices": [
+      {
+        "text": "Move to a progressive markup that lowers the multiplier as cost rises",
+        "correct": true,
+        "feedback": "Higher multipliers on lower-cost wines keep margins healthy where volume is highest, while premium bottles start to feel like real value and guests trade up."
+      },
+      {
+        "text": "Keep 4x on every bottle, since a single rule is fair",
+        "correct": false,
+        "feedback": "A uniform markup makes the top of the list feel punitive to knowledgeable guests. A progressive markup is the better call."
+      },
+      {
+        "text": "Take the expensive bottles off the list",
+        "correct": false,
+        "feedback": "That removes the bottles guests trade up to. Pricing them with a progressive markup is the better call."
+      }
+    ]
+  },
+  "quickCheck": {
+    "eyebrow": "Quick check",
+    "title": "Three questions",
+    "questions": [
+      {
+        "prompt": "What does a progressive markup do?",
+        "options": [
+          "Applies the same multiplier to every bottle",
+          "Lowers the multiplier as wholesale cost rises",
+          "Raises prices every season"
+        ],
+        "answer": 1,
+        "explanation": "It applies higher markups to lower-cost wines and gradually reduces the multiplier as wholesale price increases."
+      },
+      {
+        "prompt": "In a strong by-the-glass program, what should one glass cover?",
+        "options": [
+          "The wholesale cost of the entire bottle",
+          "Half the cost of the bottle",
+          "The cost of the glassware"
+        ],
+        "answer": 0,
+        "explanation": "When one glass covers the bottle's wholesale cost, every glass after it is margin beyond product cost."
+      },
+      {
+        "prompt": "How much of the list should rotate each season?",
+        "options": [
+          "About 5 percent",
+          "The entire list",
+          "About 15 to 20 percent"
+        ],
+        "answer": 2,
+        "explanation": "Rotating 15 to 20 percent keeps the list fresh while preserving the core selections loyal guests expect."
+      }
+    ]
+  },
+  "tryThisWeek": {
+    "eyebrow": "Take it to the floor",
+    "title": "Three things to try on your next shift",
+    "items": [
+      "Pull last month's three slowest-selling bottles and decide what replaces them",
+      "Price two bottles from your list with the calculator above and compare what each earns",
+      "Taste a new dish with the chef and suggest one wine for it"
+    ]
+  }
+}

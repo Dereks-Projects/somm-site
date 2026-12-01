@@ -1,0 +1,254 @@
+{
+  "fileLocation": "data/lesson-blocks/the-sommelier-position/wine-service-fundamentals.json",
+  "lessonSlug": "wine-service-fundamentals",
+  "summary": "The service sequence, serving temperatures, glassware, and decanting: the skills that bring every bottle to the guest in the right condition.",
+  "orderSteps": {
+    "afterSection": 1,
+    "eyebrow": "Put it in order",
+    "title": "Run the service",
+    "intro": "Tap the steps in the order you perform them at the table. Each one shows its reason once it is in place.",
+    "steps": [
+      {
+        "text": "Confirm the selection",
+        "why": "Repeat the producer, wine name, and vintage so the right bottle comes out of storage."
+      },
+      {
+        "text": "Retrieve the bottle",
+        "why": "The bottle leaves storage only once the selection is confirmed."
+      },
+      {
+        "text": "Present the label to the host",
+        "why": "The host confirms the producer and vintage before anything is opened. A 2018 order should never become a 2019."
+      },
+      {
+        "text": "Cut the capsule below the lip",
+        "why": "A clean cut keeps the wine from touching the foil as you pour."
+      },
+      {
+        "text": "Extract the cork",
+        "why": "Smoothly, with as little movement of the bottle as possible."
+      },
+      {
+        "text": "Inspect the cork",
+        "why": "Look for damage, mold, or off aromas, then place it on the table near the host."
+      },
+      {
+        "text": "Pour a taste for the host",
+        "why": "The taste checks for faults such as cork taint, oxidation, or heat damage. It is not a vote on whether the host likes the wine."
+      },
+      {
+        "text": "Serve clockwise, host last",
+        "why": "Service moves around the table, and the host's glass is filled last."
+      }
+    ]
+  },
+  "toggleBuilder": {
+    "afterSection": 2,
+    "eyebrow": "Try it",
+    "title": "Serve it at the right temperature",
+    "intro": "Pick a style and a serving temperature, and see what reaches the glass.",
+    "controls": [
+      {
+        "id": "style",
+        "label": "Style",
+        "options": [
+          {
+            "id": "sparkling",
+            "label": "Sparkling",
+            "notes": [
+              "Target: 40 to 45°F"
+            ],
+            "line": "Sparkling wine needs the coldest service to keep its bubbles and clean aromas."
+          },
+          {
+            "id": "lightWhite",
+            "label": "Light white or rosé",
+            "notes": [
+              "Target: 45 to 50°F"
+            ],
+            "line": "Light whites and rosés show best between 45 and 50°F."
+          },
+          {
+            "id": "fullWhite",
+            "label": "Full white",
+            "notes": [
+              "Target: 50 to 55°F"
+            ],
+            "line": "Fuller whites such as oaked Chardonnay show their complexity at 50 to 55°F."
+          },
+          {
+            "id": "lightRed",
+            "label": "Light red",
+            "notes": [
+              "Target: 55 to 60°F"
+            ],
+            "line": "Light reds such as Pinot Noir and Beaujolais keep their freshness with a slight chill."
+          },
+          {
+            "id": "fullRed",
+            "label": "Full red",
+            "notes": [
+              "Target: 60 to 65°F"
+            ],
+            "line": "Full reds such as Cabernet Sauvignon belong well below most dining-room temperatures."
+          }
+        ]
+      },
+      {
+        "id": "temperature",
+        "label": "Temperature",
+        "options": [
+          {
+            "id": "range",
+            "label": "In range",
+            "notes": [],
+            "line": "In range, the aromas and structure show as they should."
+          },
+          {
+            "id": "cold",
+            "label": "Too cold",
+            "notes": [
+              "Muted aromas",
+              "Sharper acidity and tannin"
+            ],
+            "line": "Too cold suppresses the aromas and emphasizes acidity and tannin."
+          },
+          {
+            "id": "warm",
+            "label": "Too warm",
+            "notes": [
+              "Softer structure",
+              "Alcohol shows"
+            ],
+            "line": "Too warm softens the structure and lets the alcohol show."
+          }
+        ]
+      }
+    ],
+    "styles": [
+      {
+        "when": {
+          "temperature": "range"
+        },
+        "name": "In range"
+      },
+      {
+        "when": {
+          "temperature": "warm",
+          "style": "sparkling"
+        },
+        "name": "Losing its bubbles"
+      },
+      {
+        "when": {
+          "temperature": "warm",
+          "style": "lightRed"
+        },
+        "name": "Flabby and alcoholic"
+      },
+      {
+        "when": {
+          "temperature": "warm",
+          "style": "fullRed"
+        },
+        "name": "Flabby and alcoholic"
+      },
+      {
+        "when": {
+          "temperature": "warm"
+        },
+        "name": "Soft and heavy"
+      },
+      {
+        "when": {
+          "temperature": "cold",
+          "style": "lightRed"
+        },
+        "name": "Muted, with harder tannin"
+      },
+      {
+        "when": {
+          "temperature": "cold",
+          "style": "fullRed"
+        },
+        "name": "Muted, with harder tannin"
+      },
+      {
+        "when": {},
+        "name": "Muted and one-dimensional"
+      }
+    ]
+  },
+  "scenario": {
+    "eyebrow": "Floor call",
+    "title": "Put it to work",
+    "intro": "Reading builds knowledge. Choosing builds judgment.",
+    "prompt": "The host tastes the wine and says, “I do not like it.” You know the bottle is sound. What do you do?",
+    "choices": [
+      {
+        "text": "Thank them, take the bottle back, and help them choose something they will enjoy",
+        "correct": true,
+        "feedback": "Their enjoyment comes first. If it helps, explain kindly that the taste is a check for faults, not for preference."
+      },
+      {
+        "text": "Explain that the taste is only for faults, so the bottle stays",
+        "correct": false,
+        "feedback": "The explanation is accurate, but holding the guest to it wins the point and loses the evening. Helping them choose something they will enjoy is the better call."
+      },
+      {
+        "text": "Ask a manager to taste it and confirm the wine is sound",
+        "correct": false,
+        "feedback": "Bringing in a second opinion makes the guest feel their judgment is being questioned. Helping them choose something they will enjoy is the better call."
+      }
+    ],
+    "note": {
+      "label": "House policy",
+      "text": "Taking back a sound bottle is a delicate situation, and restaurants handle it differently. It works best under a clear policy that management sets ahead of time, so you know your options before the moment comes. Where the policy allows, a gracious exchange often keeps the guest."
+    }
+  },
+  "quickCheck": {
+    "eyebrow": "Quick check",
+    "title": "Three questions",
+    "questions": [
+      {
+        "prompt": "What is the host's tasting pour for?",
+        "options": [
+          "Checking the wine for faults",
+          "Deciding whether the host likes the wine",
+          "Measuring the right pour size"
+        ],
+        "answer": 0,
+        "explanation": "The taste checks for faults, mainly cork taint, oxidation, or heat damage."
+      },
+      {
+        "prompt": "How much is a standard pour of still wine?",
+        "options": [
+          "About 2 ounces",
+          "About 4 to 5 ounces",
+          "About 8 ounces"
+        ],
+        "answer": 1,
+        "explanation": "Four to five ounces leaves room in the glass for swirling and for the aromas to develop."
+      },
+      {
+        "prompt": "Why decant a young, tannic red?",
+        "options": [
+          "To separate it from sediment",
+          "To bring it down to serving temperature",
+          "To let oxygen soften the tannins and open the aromas"
+        ],
+        "answer": 2,
+        "explanation": "Oxygen softens aggressive tannins. A young Barolo or Napa Cabernet can change dramatically after 30 to 60 minutes in a decanter."
+      }
+    ]
+  },
+  "tryThisWeek": {
+    "eyebrow": "Take it to the floor",
+    "title": "Three things to try on your next shift",
+    "items": [
+      "Check every bottle you open against its target temperature range",
+      "Run the full service sequence for a teammate, start to finish",
+      "Smell each cork you pull and learn the musty, wet-cardboard note of cork taint"
+    ]
+  }
+}

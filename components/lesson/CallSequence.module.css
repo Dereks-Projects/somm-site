@@ -1,0 +1,50 @@
+/* components/lesson/CallSequence.module.css */
+/* MOBILE FIRST - "CALLS IN A ROW" BLOCK (black band) */
+
+.calls {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  list-style: none;
+}
+
+.call + .call {
+  padding-top: 40px;
+  border-top: 1px solid #3a3a3a;
+}
+
+.next {
+  min-height: 48px;
+  margin-top: 32px;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 8px;
+  background-color: #ffde59;
+  color: #000000;
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.next:hover {
+  background-color: #ffffff;
+}
+
+.next:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.summary {
+  margin-top: 32px;
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffde59;
+}
+
+/* Stays in place while empty so screen readers announce the result when it appears */
+.summary:empty {
+  margin-top: 0;
+}

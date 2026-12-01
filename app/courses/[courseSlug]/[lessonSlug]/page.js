@@ -11,6 +11,9 @@ import LessonSection from '../../../../components/lesson/LessonSection';
 import ToggleBuilder from '../../../../components/lesson/ToggleBuilder';
 import CompareSwitch from '../../../../components/lesson/CompareSwitch';
 import FlashCards from '../../../../components/lesson/FlashCards';
+import OrderSteps from '../../../../components/lesson/OrderSteps';
+import PriceIt from '../../../../components/lesson/PriceIt';
+import CallSequence from '../../../../components/lesson/CallSequence';
 import Scenario from '../../../../components/lesson/Scenario';
 import QuickCheck from '../../../../components/lesson/QuickCheck';
 import TryThisWeek from '../../../../components/lesson/TryThisWeek';
@@ -116,6 +119,15 @@ export default async function ClassPage({ params }) {
       )}
       {blocks.flashCards?.afterSection === sectionNumber && (
         <FlashCards flash={blocks.flashCards} />
+      )}
+      {blocks.orderSteps?.afterSection === sectionNumber && (
+        <OrderSteps order={blocks.orderSteps} />
+      )}
+      {blocks.priceIt?.afterSection === sectionNumber && (
+        <PriceIt pricing={blocks.priceIt} />
+      )}
+      {blocks.callSequence?.afterSection === sectionNumber && (
+        <CallSequence sequence={blocks.callSequence} />
       )}
     </>
   );
