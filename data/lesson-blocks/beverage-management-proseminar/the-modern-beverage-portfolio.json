@@ -1,0 +1,197 @@
+{
+  "fileLocation": "data/lesson-blocks/beverage-management-proseminar/the-modern-beverage-portfolio.json",
+  "lessonSlug": "the-modern-beverage-portfolio",
+  "summary": "How to build and price a cocktail program, make non-alcoholic drinks a real choice, and grow revenue across every category and hour.",
+  "calculators": [
+    {
+      "kind": "drink",
+      "afterSection": 1,
+      "eyebrow": "Run the numbers",
+      "title": "Cost a cocktail",
+      "intro": "Spec it, cost it, price it. Every ingredient comes down to its cost per ounce, and the menu price follows from the drink's cost and your target. Then switch to the mocktail and see why the category earns such strong margins.",
+      "drinks": [
+        {
+          "name": "Old Fashioned",
+          "price": 15,
+          "targets": [
+            18,
+            20,
+            22
+          ],
+          "ingredients": [
+            {
+              "name": "Bourbon",
+              "bottleCost": 30,
+              "bottleOunces": 25.36,
+              "pour": 2
+            },
+            {
+              "name": "Demerara syrup, house batch",
+              "bottleCost": 3,
+              "bottleOunces": 32,
+              "pour": 0.25
+            },
+            {
+              "name": "Aromatic bitters, two dashes",
+              "bottleCost": 10,
+              "bottleOunces": 4,
+              "pour": 0.06
+            },
+            {
+              "name": "Orange peel",
+              "each": 0.15
+            },
+            {
+              "name": "Large ice cube",
+              "each": 0.25
+            }
+          ]
+        },
+        {
+          "name": "Shrub and soda (mocktail)",
+          "price": 14,
+          "prices": [
+            12,
+            14,
+            16
+          ],
+          "ingredients": [
+            {
+              "name": "House shrub, batch",
+              "bottleCost": 6,
+              "bottleOunces": 32,
+              "pour": 1.5
+            },
+            {
+              "name": "Soda water",
+              "bottleCost": 2,
+              "bottleOunces": 33.8,
+              "pour": 4
+            },
+            {
+              "name": "Fresh lime",
+              "each": 0.25
+            },
+            {
+              "name": "Mint",
+              "each": 0.2
+            }
+          ]
+        }
+      ],
+      "note": "Sizes are in ounces: a 750 ml bottle is 25.36 oz and a liter is 33.8 oz. For a house syrup or shrub, use the batch cost and yield. The lesson prices a thoughtfully made mocktail at $12 to $16."
+    }
+  ],
+  "compareSwitch": {
+    "afterSection": 3,
+    "eyebrow": "Compare",
+    "title": "Four categories, four profiles",
+    "intro": "Each category carries its own margin, velocity, and guest pattern. Knowing which is which is how a director finds the revenue a program is leaving behind.",
+    "cards": [
+      {
+        "name": "Wine",
+        "headline": "Highest revenue per transaction",
+        "notes": [
+          "Premium bottles",
+          "Gross profit dollars"
+        ],
+        "footnote": "Premium bottles produce significant gross profit dollars, even at moderate markup percentages."
+      },
+      {
+        "name": "Cocktails",
+        "headline": "Consistent revenue at reliable margins",
+        "notes": [
+          "High velocity",
+          "Pre-dinner service"
+        ],
+        "footnote": "Velocity peaks during bar hours and pre-dinner service."
+      },
+      {
+        "name": "Beer",
+        "headline": "Lower revenue per unit, high velocity",
+        "notes": [
+          "High velocity",
+          "Hotel environments"
+        ],
+        "footnote": "Moves fastest in casual and hotel environments."
+      },
+      {
+        "name": "Non-alcoholic",
+        "headline": "Strong margins",
+        "notes": [
+          "Ingredient costs are low",
+          "Menu visibility"
+        ],
+        "footnote": "Velocity depends entirely on how visibly and enthusiastically the program promotes the category."
+      }
+    ]
+  },
+  "scenario": {
+    "eyebrow": "Your call",
+    "title": "Put it to work",
+    "intro": "Reading builds knowledge. Choosing builds judgment.",
+    "prompt": "At a birthday dinner, one guest tells you they are not drinking tonight. What do you do?",
+    "choices": [
+      {
+        "text": "Offer water, soda, or juice",
+        "correct": false,
+        "feedback": "That limits them to the basics. Sharing the non-alcoholic menu with the same enthusiasm is the better call."
+      },
+      {
+        "text": "Share the non-alcoholic menu with the same enthusiasm you bring to wine, and suggest something that suits their meal",
+        "correct": true,
+        "feedback": "These guests deserve the same quality of experience. A thoughtfully made drink includes them in the evening, and it is real revenue."
+      },
+      {
+        "text": "Ask whether they might enjoy just a small glass",
+        "correct": false,
+        "feedback": "Pressing them ignores what they told you. Sharing the non-alcoholic menu with the same enthusiasm is the better call."
+      }
+    ]
+  },
+  "quickCheck": {
+    "eyebrow": "Quick check",
+    "title": "Three questions",
+    "questions": [
+      {
+        "prompt": "Why do craft cocktails run a little above spirits served neat in pour cost?",
+        "options": [
+          "Ingredient diversity and preparation labor add cost",
+          "Spirits cost more when mixed",
+          "Guests order them less often"
+        ],
+        "answer": 0,
+        "explanation": "Well-made craft cocktails often run 18 to 22 percent, still below wine, because every added ingredient and every minute of preparation must be recovered through pricing."
+      },
+      {
+        "prompt": "What makes a non-alcoholic program feel intentional rather than remedial?",
+        "options": [
+          "A longer list of sodas",
+          "Drinks someone would choose because they are delicious, not because they lack alcohol",
+          "Prices well below the cocktails"
+        ],
+        "answer": 1,
+        "explanation": "Building toward desirability rather than accommodation changes the guest's experience and the revenue the category captures."
+      },
+      {
+        "prompt": "What does revenue per available seat hour help a director see?",
+        "options": [
+          "Which wines sell fastest",
+          "How long guests stay at the table",
+          "How each service period performs, so quieter hours can be developed"
+        ],
+        "answer": 2,
+        "explanation": "A busy dinner may carry strong wine sales while lunch underperforms. Aperitivo hours, afternoon programs, or non-alcoholic pairings can capture the difference."
+      }
+    ]
+  },
+  "tryThisWeek": {
+    "eyebrow": "Take it to your program",
+    "title": "Three things to try this week",
+    "items": [
+      "Cost your three best-selling cocktails to the ounce, garnish and ice included",
+      "Taste every drink on your non-alcoholic menu, and improve the one you would least choose yourself",
+      "Compare beverage revenue at lunch and at dinner, and write one idea for the quieter period"
+    ]
+  }
+}

@@ -1,0 +1,215 @@
+/* components/lesson/SortIt.module.css */
+/* MOBILE FIRST - "SORT IT" BLOCK (dark band) */
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: var(--lesson-text-width, 780px);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid #3a3a3a;
+  border-radius: 8px;
+  background-color: #000000;
+}
+
+.count {
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #b8b8b8;
+}
+
+.prompt {
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #ffffff;
+}
+
+.prompt:focus-visible {
+  outline: 3px solid #ffde59;
+  outline-offset: 4px;
+}
+
+.groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.group {
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid #6e6e6e;
+  border-radius: 999px;
+  background-color: transparent;
+  color: #ffffff;
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.group:hover:not([aria-disabled='true']) {
+  border-color: #ffffff;
+}
+
+.group:focus-visible {
+  outline: 3px solid #ffde59;
+  outline-offset: 3px;
+}
+
+.group[aria-disabled='true'] {
+  cursor: default;
+}
+
+.group[data-state='right'] {
+  background-color: #ffde59;
+  border-color: #ffde59;
+  color: #000000;
+}
+
+.group[data-state='picked'] {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #000000;
+}
+
+.group[data-state='other'] {
+  border-color: #3a3a3a;
+  color: #b8b8b8;
+}
+
+.feedback {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.verdict,
+.summary {
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffde59;
+}
+
+.verdict[data-right='false'] {
+  color: #ffffff;
+}
+
+.why {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #d6d6d6;
+}
+
+.action {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid #ffde59;
+  border-radius: 8px;
+  background-color: transparent;
+  color: #ffde59;
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.action:hover {
+  background-color: #ffde59;
+  color: #000000;
+}
+
+.action:focus-visible {
+  outline: 3px solid #ffde59;
+  outline-offset: 3px;
+}
+
+/* Where each answered example lands */
+.sorted {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-top: 3px solid #ffde59;
+  background-color: #000000;
+}
+
+.columnLabel {
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.columnList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.placed {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #d6d6d6;
+}
+
+.missed {
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #b8b8b8;
+}
+
+/* ---- DESKTOP ---- */
+@media (min-width: 768px) {
+  .card {
+    padding: 28px;
+  }
+
+  .prompt {
+    font-size: 24px;
+  }
+
+  .sorted[data-columns='2'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sorted[data-columns='3'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sorted[data-columns='4'] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "fileLocation": "data/lesson-blocks/beverage-management-proseminar/staff-leadership-and-team-development.json",
+  "lessonSlug": "staff-leadership-and-team-development",
+  "summary": "How to hire for character, set standards everyone can see, teach through tasting, and lead people with care.",
+  "sortIt": {
+    "afterSection": 1,
+    "eyebrow": "Sort it",
+    "title": "Which standard is it?",
+    "intro": "Standards that live only in the director's head create confusion. Written down and shared, they give everyone the same footing. Sort each example into the standard it belongs to.",
+    "groups": [
+      {
+        "id": "service",
+        "label": "Service"
+      },
+      {
+        "id": "product",
+        "label": "Product"
+      },
+      {
+        "id": "professional",
+        "label": "Professional"
+      }
+    ],
+    "items": [
+      {
+        "text": "Every bottle is presented with the label facing the host",
+        "group": "service",
+        "why": "Service standards cover how wine is presented."
+      },
+      {
+        "text": "Arrive before line-up, prepared for the night's menu",
+        "group": "professional",
+        "why": "Professional standards set expectations for punctuality and preparation."
+      },
+      {
+        "text": "A wine stays on the list only while it meets the program's quality level",
+        "group": "product",
+        "why": "Product standards set the quality level and the criteria for adding or removing items."
+      },
+      {
+        "text": "Complaints are acknowledged and resolved at the table, without debate",
+        "group": "service",
+        "why": "Service standards cover how complaints are handled."
+      },
+      {
+        "text": "Every team member attends at least one education session a month",
+        "group": "professional",
+        "why": "Professional standards include continuing education and peer collaboration."
+      },
+      {
+        "text": "Producers are chosen to match the program's sourcing philosophy",
+        "group": "product",
+        "why": "Product standards define the sourcing philosophy."
+      }
+    ]
+  },
+  "orderSteps": {
+    "afterSection": 2,
+    "eyebrow": "Put it in order",
+    "title": "Plan the tasting session",
+    "intro": "Regular tastings are the heart of a team's education. Tap the steps in the order a session runs.",
+    "steps": [
+      {
+        "text": "Choose the topic: the list, a menu change, or a gap you noticed on the floor",
+        "why": "Sessions stay useful when they answer what the team needs right now."
+      },
+      {
+        "text": "Open with brief instruction",
+        "why": "A few minutes of context, not a lecture."
+      },
+      {
+        "text": "Taste together using the systematic method",
+        "why": "A shared method gives the whole team a common language."
+      },
+      {
+        "text": "Talk through how it applies to tonight's guests",
+        "why": "The session ends where the knowledge is used: in recommendations at the table."
+      }
+    ]
+  },
+  "scenario": {
+    "eyebrow": "Your call",
+    "title": "Put it to work",
+    "intro": "Reading builds knowledge. Choosing builds judgment.",
+    "prompt": "A sommelier on your team, usually warm with guests, has been short and distracted for two weeks. What do you do?",
+    "choices": [
+      {
+        "text": "Wait for their annual review to raise it",
+        "correct": false,
+        "feedback": "Issues left to accumulate turn into confrontations. A timely, private conversation is the better call."
+      },
+      {
+        "text": "Mention it in front of the team at line-up",
+        "correct": false,
+        "feedback": "Public correction costs trust. A private conversation is the better call."
+      },
+      {
+        "text": "Ask for a private one-on-one: share what you have noticed, ask how they are doing, and talk about where they want to grow",
+        "correct": true,
+        "feedback": "One-on-ones that pair honest feedback with career development are servant leadership in practice, and they build loyalty and trust."
+      }
+    ]
+  },
+  "quickCheck": {
+    "eyebrow": "Quick check",
+    "title": "Three questions",
+    "questions": [
+      {
+        "prompt": "What should a director look for first when hiring?",
+        "options": [
+          "The deepest product knowledge in the room",
+          "Curiosity, humility, and a service orientation",
+          "The longest list of past employers"
+        ],
+        "answer": 1,
+        "explanation": "Product knowledge can be taught. Work ethic and genuine care for hospitality are much harder to develop."
+      },
+      {
+        "prompt": "On a union property, how is a schedule change handled?",
+        "options": [
+          "Within the collective bargaining agreement, working with the union steward",
+          "However the director decides that week",
+          "Only after a team member complains"
+        ],
+        "answer": 0,
+        "explanation": "Learning the agreement and building a professional working relationship with union stewards is essential in these environments."
+      },
+      {
+        "prompt": "How should a director frame the education budget to leadership?",
+        "options": [
+          "As a discretionary perk",
+          "As a replacement for hiring",
+          "As a retention and revenue strategy"
+        ],
+        "answer": 2,
+        "explanation": "Professional development pays back in expertise, retention, and the message it sends about the team's growth."
+      }
+    ]
+  },
+  "tryThisWeek": {
+    "eyebrow": "Take it to your program",
+    "title": "Three things to try this week",
+    "items": [
+      "Write down one standard that lives only in your head, and share it with the team",
+      "Schedule a one-on-one with each person you lead this month",
+      "Ask the team what they want to learn next, and build your next tasting around it"
+    ]
+  }
+}

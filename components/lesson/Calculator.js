@@ -1,10 +1,12 @@
 // components/lesson/Calculator.js
 // "Run the numbers": hands-on money math, driven by the lesson's block file.
-// One box, four kinds:
-//   pnl    Read the P&L: cost of goods, gross profit, labor, contribution
-//   month  Run the month: cost consumed, actual pour cost, and variance
-//   deal   Run the deal: savings, months of stock, and cash on the shelf
-//   blend  Blend the targets: category mix and cost targets to a blended cost
+// One box, six kinds:
+//   pnl      Read the P&L: cost of goods, gross profit, labor, contribution
+//   month    Run the month: cost consumed, actual pour cost, and variance
+//   deal     Run the deal: savings, months of stock, and cash on the shelf
+//   blend    Blend the targets: category mix and cost targets to a blended cost
+//   payback  Make the capital case: monthly gross profit, payback, first-year return
+//   drink    Cost a drink: every ingredient to the ounce, then the menu price
 // Every result comes with a plain-language line, so the numbers always arrive
 // with their meaning. The math lives in lib/calculators.js.
 
@@ -12,6 +14,7 @@
 
 import { useId, useState } from 'react';
 import LessonStation from './LessonStation';
+import ChoiceGroup from './ChoiceGroup';
 import {
   CALCULATOR_FIELDS,
   formatMoney,
@@ -19,14 +22,17 @@ import {
   formatPoints,
   getBlend,
   getDeal,
+  getDrink,
+  getDrinkPrice,
   getMonth,
+  getPayback,
   getPnl,
   toAmount,
   toFieldText,
 } from '../../lib/calculators';
 import styles from './Calculator.module.css';
 
-const UNIT_WORDS = { money: 'in dollars', percent: 'in percent', count: '' };
+const UNIT_WORDS = { money: 'in dollars', percent: 'in percent', ounces: 'in ounces', count: '' };
 
 function NumberField({ id, label, unit, value, onChange }) {
   return (
@@ -53,6 +59,11 @@ function NumberField({ id, label, unit, value, onChange }) {
         {unit === 'percent' && (
           <span className={styles.suffix} aria-hidden="true">
             %
+          </span>
+        )}
+        {unit === 'ounces' && (
+          <span className={styles.suffix} aria-hidden="true">
+            oz
           </span>
         )}
       </div>
@@ -317,7 +328,209 @@ function BlendPanel({ calc, idBase }) {
   );
 }
 
-const PANELS = { pnl: PnlPanel, month: MonthPanel, deal: DealPanel, blend: BlendPanel };
+function PaybackPanel({ calc, idBase }) {
+  const [text, numbers, update] = useFields('payback', calc.values);
+  const payback = getPayback(numbers);
+  if (!payback) {
+    return (
+      <>
+        <Fields kind="payback" idBase={idBase} text={text} update={update} />
+        <p className={styles.notice}>
+          Enter an investment and added revenue above zero, and a cost of goods from 0 to 100%.
+        </p>
+      </>
+    );
+  }
+
+  const opening = `An investment of ${formatMoney(numbers.investment)} that adds ${formatMoney(
+    payback.monthlyGrossProfit
+  )} a month in gross profit`;
+  const line =
+    payback.paybackMonths === null
+      ? 'At that cost of goods, the added revenue earns no gross profit, so the investment never pays back.'
+      : payback.firstYearReturn >= 0
+        ? `${opening} pays for itself in about ${months(payback.paybackMonths)} and returns ${formatPercent(
+            payback.firstYearReturn
+          )} beyond its cost in the first year.`
+        : `${opening} pays for itself in about ${months(payback.paybackMonths)}, recovering ${formatPercent(
+            payback.firstYearRecovered
+          )} of its cost in the first year.`;
+
+  return (
+    <>
+      <Fields kind="payback" idBase={idBase} text={text} update={update} />
+      <Results
+        items={[
+          { label: 'Added gross profit a month', value: formatMoney(payback.monthlyGrossProfit) },
+          { label: 'Payback', value: payback.paybackMonths === null ? 'Never' : months(payback.paybackMonths), highlight: true },
+          { label: 'First-year gross profit', value: formatMoney(payback.firstYearGrossProfit) },
+          { label: 'First-year return', value: formatPercent(payback.firstYearReturn) },
+        ]}
+        lines={[line]}
+      />
+    </>
+  );
+}
+
+// Text state for every drink, so switching drinks keeps what was typed.
+const drinkText = (drink) => ({
+  price: toFieldText(drink.price, 'money'),
+  rows: drink.ingredients.map((ingredient) =>
+    'each' in ingredient
+      ? { each: toFieldText(ingredient.each, 'money') }
+      : {
+          bottleCost: toFieldText(ingredient.bottleCost, 'money'),
+          bottleOunces: String(ingredient.bottleOunces),
+          pour: String(ingredient.pour),
+        }
+  ),
+});
+
+const INGREDIENT_FIELDS = [
+  { id: 'bottleCost', label: 'Bottle cost', unit: 'money' },
+  { id: 'bottleOunces', label: 'Bottle size', unit: 'ounces' },
+  { id: 'pour', label: 'Pour', unit: 'ounces' },
+];
+
+function DrinkPanel({ calc, idBase }) {
+  const [selected, setSelected] = useState(0);
+  const [texts, setTexts] = useState(() => calc.drinks.map(drinkText));
+
+  const drink = calc.drinks[selected];
+  const current = texts[selected];
+  const ingredients = drink.ingredients.map((ingredient, index) => {
+    const row = current.rows[index];
+    return 'each' in ingredient
+      ? { each: toAmount(row.each) }
+      : { bottleCost: toAmount(row.bottleCost), bottleOunces: toAmount(row.bottleOunces), pour: toAmount(row.pour) };
+  });
+  const price = toAmount(current.price);
+  const result = getDrink(ingredients, price);
+
+  const updateDrink = (change) =>
+    setTexts((all) => all.map((entry, index) => (index === selected ? change(entry) : entry)));
+  const updateRow = (rowIndex, key) => (value) =>
+    updateDrink((entry) => ({
+      ...entry,
+      rows: entry.rows.map((row, index) => (index === rowIndex ? { ...row, [key]: value } : row)),
+    }));
+  const setPrice = (value) => updateDrink((entry) => ({ ...entry, price: value }));
+
+  const presets = [
+    ...drink.targets.map((target) => ({
+      key: `t${target}`,
+      label: `Price at ${target}%`,
+      price: result ? getDrinkPrice(result.drinkCost, target) : 0,
+    })),
+    ...drink.prices.map((amount) => ({ key: `p${amount}`, label: formatMoney(amount), price: amount })),
+  ];
+
+  return (
+    <>
+      {calc.drinks.length > 1 && (
+        <ChoiceGroup
+          name={`${idBase}-drink`}
+          legend="Choose a drink"
+          hideLegend
+          options={calc.drinks.map((entry, index) => ({ value: String(index), label: entry.name }))}
+          value={String(selected)}
+          onChange={(value) => setSelected(Number(value))}
+        />
+      )}
+
+      <p className={styles.step}>Spec it and cost it</p>
+      <div className={styles.ingredients}>
+        {drink.ingredients.map((ingredient, rowIndex) => {
+          const row = result ? result.rows[rowIndex] : null;
+          const fields =
+            'each' in ingredient ? [{ id: 'each', label: 'Cost per drink', unit: 'money' }] : INGREDIENT_FIELDS;
+          return (
+            <fieldset key={`${selected}-${ingredient.name}`} className={styles.category}>
+              <legend className={styles.categoryName}>{ingredient.name}</legend>
+              <div className={fields.length > 1 ? styles.ingredientFields : styles.singleField}>
+                {fields.map((field) => (
+                  <NumberField
+                    key={field.id}
+                    id={`${idBase}-d${selected}-r${rowIndex}-${field.id}`}
+                    label={field.label}
+                    unit={field.unit}
+                    value={current.rows[rowIndex][field.id]}
+                    onChange={updateRow(rowIndex, field.id)}
+                  />
+                ))}
+              </div>
+              {row && (
+                <p className={styles.categoryPoints}>
+                  {row.costPerOunce === null
+                    ? `${formatMoney(row.cost)} in the drink`
+                    : `${formatMoney(row.costPerOunce)} per oz, ${formatMoney(row.cost)} in the drink`}
+                </p>
+              )}
+            </fieldset>
+          );
+        })}
+      </div>
+
+      <p className={styles.step}>Price it</p>
+      <div className={styles.priceRow}>
+        <NumberField
+          id={`${idBase}-d${selected}-price`}
+          label="Menu price"
+          unit="money"
+          value={current.price}
+          onChange={setPrice}
+        />
+        {presets.length > 0 && (
+          <div className={styles.presets} role="group" aria-label="Set the menu price">
+            {presets.map((preset) => (
+              <button
+                key={preset.key}
+                type="button"
+                className={styles.preset}
+                disabled={!(preset.price > 0)}
+                onClick={() => setPrice(String(preset.price))}
+              >
+                {preset.label}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {!result ? (
+        <p className={styles.notice}>Enter costs and sizes of zero or more, with every bottle size above zero.</p>
+      ) : result.pourCostPercent === null ? (
+        <p className={styles.notice}>Enter a menu price above zero to see pour cost and profit.</p>
+      ) : (
+        <Results
+          items={[
+            { label: 'Drink cost', value: formatMoney(result.drinkCost) },
+            { label: 'Menu price', value: formatMoney(price) },
+            { label: 'Pour cost', value: formatPercent(result.pourCostPercent), highlight: true },
+            { label: 'Profit per drink', value: formatMoney(result.profit) },
+          ]}
+          lines={[
+            `${drink.ingredients[result.largestIndex].name} is ${formatMoney(
+              result.rows[result.largestIndex].cost
+            )} of the ${formatMoney(result.drinkCost)} drink cost, ${formatPercent(result.largestShare)} of it.`,
+            `At ${formatMoney(price)}, pour cost is ${formatPercent(result.pourCostPercent)} and each drink earns ${formatMoney(
+              result.profit
+            )} before labor.`,
+          ]}
+        />
+      )}
+    </>
+  );
+}
+
+const PANELS = {
+  pnl: PnlPanel,
+  month: MonthPanel,
+  deal: DealPanel,
+  blend: BlendPanel,
+  payback: PaybackPanel,
+  drink: DrinkPanel,
+};
 
 export default function Calculator({ calc }) {
   const idBase = useId();

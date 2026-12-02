@@ -80,10 +80,86 @@
   padding-right: 34px;
 }
 
+.inputWrap[data-unit='ounces'] .input {
+  padding-right: 42px;
+}
+
 .input:focus-visible {
   outline: 3px solid #ffde59;
   outline-offset: 2px;
   border-color: #ffffff;
+}
+
+/* Drink costing: the three steps, each ingredient, and the price */
+.step {
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #ffde59;
+}
+
+.ingredients {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.ingredientFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* An odd last field spans the full row */
+.ingredientFields > .field:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.singleField {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.priceRow {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.preset {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid #6e6e6e;
+  border-radius: 999px;
+  background-color: transparent;
+  color: #ffffff;
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.preset:hover:not(:disabled) {
+  border-color: #ffde59;
+  color: #ffde59;
+}
+
+.preset:focus-visible {
+  outline: 3px solid #ffde59;
+  outline-offset: 3px;
+}
+
+.preset:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 /* Blend: one card per category */
@@ -210,6 +286,18 @@
 @media (min-width: 768px) {
   .categories {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .singleField {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ingredientFields {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ingredientFields > .field:last-child:nth-child(odd) {
+    grid-column: auto;
   }
 
   .results {

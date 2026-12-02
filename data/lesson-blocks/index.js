@@ -30,6 +30,9 @@ import certificationAndCareerDevelopment from './the-sommelier-position/certific
 import beverageProgramDesignAndStrategy from './beverage-management-proseminar/beverage-program-design-and-strategy.json';
 import financialAcumenAndCostControl from './beverage-management-proseminar/financial-acumen-and-cost-control.json';
 import vendorRelationsAndPurchasing from './beverage-management-proseminar/vendor-relations-and-purchasing.json';
+import staffLeadershipAndTeamDevelopment from './beverage-management-proseminar/staff-leadership-and-team-development.json';
+import theModernBeveragePortfolio from './beverage-management-proseminar/the-modern-beverage-portfolio.json';
+import organizationalLeadershipAndCareerNavigation from './beverage-management-proseminar/organizational-leadership-and-career-navigation.json';
 
 const LESSON_BLOCKS = {
   'introduction-to-wine': {
@@ -55,6 +58,9 @@ const LESSON_BLOCKS = {
     'beverage-program-design-and-strategy': beverageProgramDesignAndStrategy,
     'financial-acumen-and-cost-control': financialAcumenAndCostControl,
     'vendor-relations-and-purchasing': vendorRelationsAndPurchasing,
+    'staff-leadership-and-team-development': staffLeadershipAndTeamDevelopment,
+    'the-modern-beverage-portfolio': theModernBeveragePortfolio,
+    'organizational-leadership-and-career-navigation': organizationalLeadershipAndCareerNavigation,
   },
 };
 

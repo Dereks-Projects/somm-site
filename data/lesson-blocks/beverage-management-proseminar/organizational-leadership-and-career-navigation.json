@@ -1,0 +1,190 @@
+{
+  "fileLocation": "data/lesson-blocks/beverage-management-proseminar/organizational-leadership-and-career-navigation.json",
+  "lessonSlug": "organizational-leadership-and-career-navigation",
+  "summary": "How to lead a beverage function inside a larger business, speak leadership's language, grow across every discipline, and build a lasting career.",
+  "calculators": [
+    {
+      "kind": "payback",
+      "afterSection": 1,
+      "eyebrow": "Run the numbers",
+      "title": "Make the capital case",
+      "intro": "Leadership evaluates a request in financial terms. Frame a cellar investment as a capital expenditure with a projected return over a defined timeline.",
+      "values": {
+        "investment": 60000,
+        "monthlyRevenue": 12000,
+        "costPercent": 35
+      },
+      "note": "Build the projection from your own sales history, and say how you will measure the result once the investment is in place."
+    }
+  ],
+  "compareSwitch": {
+    "afterSection": 1,
+    "eyebrow": "Compare",
+    "title": "Say it in their language",
+    "intro": "One request, funding staff education, said two ways. Switch each card from wine terms to leadership terms and hear the difference.",
+    "cards": [
+      {
+        "name": "To the F&B director",
+        "switchLabel": "Say it in",
+        "variants": [
+          {
+            "label": "Wine terms",
+            "headline": "Our team should know Burgundy as deeply as our list does.",
+            "notes": [
+              "Depth in Burgundy"
+            ]
+          },
+          {
+            "label": "Leadership terms",
+            "headline": "Monthly education lifts departmental profit and keeps service consistent across outlets.",
+            "notes": [
+              "Departmental profitability",
+              "Cross-outlet consistency"
+            ]
+          }
+        ],
+        "footnote": "Cares about departmental profitability, labor management, and cross-outlet consistency."
+      },
+      {
+        "name": "To the general manager",
+        "switchLabel": "Say it in",
+        "variants": [
+          {
+            "label": "Wine terms",
+            "headline": "Our bar team's tasting competition results show what they can do.",
+            "notes": [
+              "Tasting competition results"
+            ]
+          },
+          {
+            "label": "Leadership terms",
+            "headline": "Staff education raises average check and guest satisfaction scores.",
+            "notes": [
+              "Average check",
+              "Guest satisfaction scores"
+            ]
+          }
+        ],
+        "footnote": "Cares about guest satisfaction scores, total revenue performance, and operational efficiency."
+      }
+    ]
+  },
+  "toggleBuilder": {
+    "afterSection": 2,
+    "eyebrow": "Try it",
+    "title": "Find your weakest link",
+    "intro": "At the director level, professional development should target the weakest link rather than reinforce strengths. Be honest with yourself and choose one.",
+    "resultLabel": "Your next step",
+    "controls": [
+      {
+        "id": "gap",
+        "label": "Your weakest link",
+        "options": [
+          {
+            "id": "finance",
+            "label": "Finance and budgets",
+            "line": "A strong taster who cannot manage a budget loses organizational support. Take a hospitality finance course or ask your property's controller to mentor you, and revisit Financial Acumen and Cost Control (Lesson 2)."
+          },
+          {
+            "id": "people",
+            "label": "Developing people",
+            "line": "A director who manages costs well but cannot develop people sees turnover undermine the program's consistency. Make one-on-ones and structured education a weekly habit, and revisit Staff Leadership and Team Development (Lesson 4)."
+          },
+          {
+            "id": "leadership",
+            "label": "Speaking to leadership",
+            "line": "A director who leads the team well but cannot reach executive leadership sees budget requests denied. Invest in communication and presentation skills, and practice the capital case in section 1 of this lesson."
+          },
+          {
+            "id": "vendors",
+            "label": "Vendor relationships",
+            "line": "Purchasing sets the baseline cost of everything the program sells, and distributor relationships compound over years. Revisit Vendor Relations and Purchasing (Lesson 3)."
+          },
+          {
+            "id": "technology",
+            "label": "Technology",
+            "line": "Technology fluency is now a baseline expectation. Resisting it does not preserve hospitality values; it makes delivering them harder. Start with your POS analytics and your inventory platform."
+          }
+        ]
+      }
+    ],
+    "styles": [
+      {
+        "when": {
+          "gap": "finance"
+        },
+        "name": "Build your financial fluency"
+      },
+      {
+        "when": {
+          "gap": "people"
+        },
+        "name": "Invest in your people"
+      },
+      {
+        "when": {
+          "gap": "leadership"
+        },
+        "name": "Learn leadership's language"
+      },
+      {
+        "when": {
+          "gap": "vendors"
+        },
+        "name": "Strengthen your vendor partnerships"
+      },
+      {
+        "when": {
+          "gap": "technology"
+        },
+        "name": "Make technology your baseline"
+      }
+    ],
+    "footnote": "Self-awareness about skill gaps, combined with the humility to address them, is the hallmark of a leader who continues to grow."
+  },
+  "quickCheck": {
+    "eyebrow": "Quick check",
+    "title": "Three questions",
+    "questions": [
+      {
+        "prompt": "In a luxury hotel, who does the beverage director typically report to?",
+        "options": [
+          "The executive chef",
+          "The director of food and beverage",
+          "The front office manager"
+        ],
+        "answer": 1,
+        "explanation": "The beverage director reports to the director of food and beverage, who reports to the general manager."
+      },
+      {
+        "prompt": "Why build working relationships with peers in other departments?",
+        "options": [
+          "So the beverage program is integrated into the property's operations",
+          "To share the beverage budget",
+          "To reduce the number of meetings"
+        ],
+        "answer": 0,
+        "explanation": "The front desk, events, marketing, and engineering all touch the beverage program. Integration keeps it from operating as an isolated specialty function."
+      },
+      {
+        "prompt": "Whatever direction a career takes, what sustains it?",
+        "options": [
+          "One area of deep expertise",
+          "Staying with a single property",
+          "Continuous learning, service to others, financial discipline, and the ability to adapt"
+        ],
+        "answer": 2,
+        "explanation": "The guest remains at the center of everything, from the first bottle opened as a new sommelier to the last strategic decision made as a senior leader."
+      }
+    ]
+  },
+  "tryThisWeek": {
+    "eyebrow": "Take it to your program",
+    "title": "Three things to try this week",
+    "items": [
+      "Rewrite one upcoming request in the financial and operational terms leadership uses",
+      "Name your weakest discipline, and take one step toward it this month",
+      "Have coffee with a peer in another department"
+    ]
+  }
+}

@@ -14,6 +14,7 @@ import FlashCards from '../../../../components/lesson/FlashCards';
 import OrderSteps from '../../../../components/lesson/OrderSteps';
 import PriceIt from '../../../../components/lesson/PriceIt';
 import Calculator from '../../../../components/lesson/Calculator';
+import SortIt from '../../../../components/lesson/SortIt';
 import CallSequence from '../../../../components/lesson/CallSequence';
 import Scenario from '../../../../components/lesson/Scenario';
 import QuickCheck from '../../../../components/lesson/QuickCheck';
@@ -136,6 +137,8 @@ export default async function ClassPage({ params }) {
       {blocks.callSequence?.afterSection === sectionNumber && (
         <CallSequence sequence={blocks.callSequence} />
       )}
+      {/* Added last so the boxes above keep their generated ids */}
+      {blocks.sortIt?.afterSection === sectionNumber && <SortIt sort={blocks.sortIt} />}
     </>
   );
   // Optional lesson video. No videoId means no Vimeo call; any failure returns null.
