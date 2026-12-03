@@ -1,6 +1,7 @@
-/* MOBILE FIRST - HAMBURGER MENU STYLES */
+/* components/layout/HamburgerMenu.module.css */
+/* Mobile first. Desktop at 768px. The panel mirrors the Wine Suggestion Engine drawer in Header.module.css. */
 
-/* Hamburger Button */
+/* Hamburger button */
 .hamburgerButton {
   position: relative;
   z-index: 1002;
@@ -16,6 +17,13 @@
   width: 40px;
   height: 40px;
   grid-column: 3;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hamburgerButton:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 .hamburgerLine {
@@ -24,7 +32,7 @@
   height: 2px;
   background-color: #ffffff;
   border-radius: 1px;
-  transition: all 0.3s ease;
+  transition: top 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
   position: absolute;
 }
 
@@ -36,153 +44,257 @@
   top: 19px;
   transform: rotate(45deg);
 }
+
 .hamburgerButtonOpen .hamburgerLine:nth-child(2) {
   opacity: 0;
 }
+
 .hamburgerButtonOpen .hamburgerLine:nth-child(3) {
   top: 19px;
   transform: rotate(-45deg);
 }
 
-/* Menu Panel */
+/* Menu panel: slides from the right, below the header. Hidden from keyboards while closed. */
 .menuPanel {
   position: fixed;
   top: 64px;
-  right: -100%;
-  width: 320px;
+  right: 0;
+  width: 100%;
   height: calc(100vh - 64px);
+  height: calc(100dvh - 64px);
   background-color: #000000;
   z-index: 1000;
-  padding: 40px 40px 40px 40px;
+  padding: 24px 20px calc(24px + env(safe-area-inset-bottom, 0px));
   overflow-y: auto;
-  transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.3);
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
+  gap: 16px;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.4s;
   font-family: var(--font-inter), sans-serif;
+  text-align: left;
 }
 
 .menuOpen {
-  right: 0;
+  transform: translateX(0);
+  visibility: visible;
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.3);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0s;
 }
 
-/* PRIMARY NAVIGATION */
-.mainNav {
+/* Search */
+.searchSection {
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  margin-bottom: 32px;
+  gap: 10px;
+}
+
+.searchLabel {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffde59;
+}
+
+/* Main links */
+.mainNav {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .mainLink {
-  color: #ffffff;
-  font-family: var(--font-inter), sans-serif;
-  font-size: 17px;
-  font-weight: 500;
-  text-decoration: none;
-  letter-spacing: 0.3px;
-  padding: 10px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  transition: all 0.2s ease;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  border-bottom: 1px solid #262626;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.2s ease;
 }
 
-.mainLink::after {
-  content: '→';
-  font-size: 14px;
-  opacity: 0;
-  transform: translateX(-6px);
-  transition: all 0.2s ease;
-  color: #ffde59;
-}
-
-.mainLink:hover {
-  color: #ffde59;
-  padding-left: 6px;
-}
-
-.mainLink:hover::after {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-/* YELLOW DIVIDER */
-.divider {
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(to right, #ffde59, transparent);
-  margin-bottom: 28px;
-  flex-shrink: 0;
-}
-
-/* SOCIAL ICONS */
-.socialIcons {
+.mainLinkText {
   display: flex;
-  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.arrow {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: #6e6e6e;
+  transition: color 0.2s ease;
+}
+
+.mainLink:hover,
+.mainLink:hover .arrow {
+  color: #ffde59;
+}
+
+/* Current section: yellow, with a short bar before the name */
+.mainLinkActive,
+.mainLinkActive .arrow {
+  color: #ffde59;
+}
+
+.mainLinkActive .mainLinkText::before {
+  content: '';
+  width: 3px;
+  height: 20px;
+  border-radius: 2px;
+  background-color: #ffde59;
+}
+
+/* Wine Suggestion Engine button */
+.engineRow {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 64px;
+  padding: 12px 14px;
+  background-color: #1a1a1a;
+  border: 1px solid #3a3a3a;
+  border-radius: 8px;
+  color: #ffffff;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.2s ease;
+}
+
+.engineRow:hover {
+  border-color: #ffde59;
+}
+
+.engineRow .arrow {
+  color: #ffde59;
+}
+
+.engineIcon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  color: #ffde59;
+}
+
+.engineText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.engineName {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.engineHint {
+  font-size: 13px;
+  line-height: 18px;
+  color: #b8b8b8;
+}
+
+/* Social links: pinned to the bottom when there is room */
+.socialIcons {
+  flex-shrink: 0;
+  display: flex;
   gap: 8px;
-  margin-bottom: 28px;
+  margin-top: auto;
+  padding-top: 4px;
 }
 
 .socialIconLink {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  color: #999999;
-  text-decoration: none;
-  padding: 12px 0;
-  flex: 1;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  min-height: 48px;
+  padding: 8px 4px;
+  border: 1px solid #3a3a3a;
   border-radius: 8px;
-  transition: all 0.2s ease;
+  color: #c9c9c9;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 .socialIconLink:hover {
   color: #ffffff;
   border-color: #ffde59;
-  background-color: rgba(255, 222, 89, 0.06);
+}
+
+.socialIcon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
 }
 
 .socialLabel {
-  font-family: var(--font-inter), sans-serif;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
+  line-height: 16px;
 }
 
-/* SEARCH SECTION */
-.searchSection {
-  flex: 1;
+.mainLink:focus-visible,
+.engineRow:focus-visible,
+.socialIconLink:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: -3px;
 }
 
-.searchLabel {
-  font-family: var(--font-inter), sans-serif;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #ffde59;
-  margin-bottom: 14px;
+/* Icon beside the name once the three buttons have room */
+@media (min-width: 360px) {
+  .socialIconLink {
+    flex-direction: row;
+    gap: 8px;
+    padding: 0 4px;
+  }
 }
 
-/* DESKTOP */
+/* DESKTOP: content lines up under the menu button, 100px from the edge */
 @media (min-width: 768px) {
   .menuPanel {
     top: 60px;
+    width: 460px;
     height: calc(100vh - 60px);
-    width: 400px;
-    padding: 48px 50px 50px 50px;
+    height: calc(100dvh - 60px);
+    padding: 32px 100px 32px 44px;
+    gap: 20px;
   }
 
   .mainLink {
     font-size: 16px;
   }
+}
 
-  .socialIconLink svg {
-    width: 20px;
-    height: 20px;
+@media (prefers-reduced-motion: reduce) {
+  .menuPanel,
+  .menuOpen,
+  .hamburgerLine,
+  .mainLink,
+  .arrow,
+  .engineRow,
+  .socialIconLink {
+    transition: none;
   }
 }

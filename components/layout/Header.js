@@ -120,6 +120,17 @@ export default function Header() {
     setIsMenuOpen(!isMenuOpen);
   };
 
+  // The "Wine Suggestion Engine" button inside the menu: closes the menu and
+  // opens the drawer, with keyboard focus on the drawer's close button.
+  const openEngineFromMenu = () => {
+    revealBars();
+    setIsMenuOpen(false);
+    setEngineRequested(true);
+    setIsEngineOpen(true);
+    trackEvent('wine_engine_open', { link_location: 'site_menu' });
+    if (engineButtonRef.current) engineButtonRef.current.focus();
+  };
+
   const closeAll = useCallback(() => {
     revealBars();
     setIsMenuOpen(false);
@@ -214,6 +225,7 @@ export default function Header() {
           isOpen={isMenuOpen}
           onToggle={toggleMenu}
           onClose={closeAll}
+          onOpenEngine={openEngineFromMenu}
         />
       </header>
 

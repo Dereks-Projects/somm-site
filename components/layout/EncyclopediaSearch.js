@@ -1,3 +1,7 @@
+// components/layout/EncyclopediaSearch.js
+// Encyclopedia search field with a list of matching terms under it. Used in
+// the site menu (HamburgerMenu.js) and in the footer (Footer.js).
+
 'use client'
 
 import { useState, useRef, useEffect } from 'react'
@@ -114,12 +118,17 @@ export default function EncyclopediaSearch({ onNavigate, menuOpen }) {
 
   return (
     <div className={styles.wrapper} ref={wrapperRef}>
+      <svg className={styles.searchIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" focusable="false">
+        <circle cx="11" cy="11" r="7" />
+        <path d="M16.5 16.5L21 21" />
+      </svg>
       <input
         type="text"
         value={query}
         onChange={handleChange}
         onFocus={() => { if (results.length > 0) setIsOpen(true) }}
         placeholder="Search encyclopedia..."
+        aria-label="Search encyclopedia"
         className={styles.input}
         autoComplete="off"
       />
