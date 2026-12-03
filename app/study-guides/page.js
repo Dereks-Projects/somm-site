@@ -1,10 +1,15 @@
 // app/study-guides/page.js
+// Purpose: The Regional Reports landing page. The shared sub-page hero
+// (components/shared/PageHero.js) carries the breadcrumb and the h1; below it
+// is one card per study guide. Breadcrumb and collection structured data are
+// written into the page.
 
 import { client } from '../../sanity/lib/client';
 import { allStudyGuidesQuery } from '../../sanity/queries';
 import { urlFor } from '../../sanity/lib/imageUrl';
 import Header from '../../components/layout/Header';
 import Footer from '../../components/layout/Footer';
+import PageHero from '../../components/shared/PageHero';
 import Image from 'next/image';
 import Link from 'next/link';
 import styles from './page.module.css';
@@ -78,25 +83,12 @@ export default async function StudyGuidesPage() {
       />
 
       <main className={styles.pageWrapper}>
-        {/* HEADER SECTION */}
-        <div className={styles.headerSection}>
-          <p className={styles.label}>Regional Reports</p>
-          <h1 className={styles.heading}>Wine Region Study Guides</h1>
-          <p className={styles.description}>
-            Comprehensive guides to the most important wine-producing regions in
-            the world. Each report covers key grapes, classifications,
-            producers, and the information you need to master the region.
-          </p>
-        </div>
-
-        {/* BREADCRUMB */}
-        <div className={styles.breadcrumb}>
-          <p className={styles.breadcrumbText}>
-            <Link href="/">Home</Link>
-            {' > '}
-            <span>Regional Reports</span>
-          </p>
-        </div>
+        <PageHero
+          
+          label="Comprehensive Overview"
+          title="Wine Region Study Guides"
+          description="Comprehensive guides to the most important wine-producing regions in the world. Each report covers key grapes, classifications, producers, and the information you need to master the region."
+        />
 
         {/* GUIDE GRID */}
         {guides && guides.length > 0 ? (

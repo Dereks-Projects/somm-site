@@ -1,0 +1,161 @@
+/* components/shared/PageHero.module.css */
+/* Mobile first. Tablet at 768px. Wide at 1200px, where the side gutter matches the header's 100px. */
+/* A page using this hero gives its own content the same gutters (20px, 40px, 100px) and a 1240px inner width. */
+
+.hero {
+  background-color: #1a1a1a;
+  padding: 36px 20px 32px;
+  font-family: var(--font-inter), sans-serif;
+}
+
+.inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  margin-bottom: 8px;
+}
+
+.trail {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 13px;
+  line-height: 20px;
+  color: #b8b8b8;
+}
+
+.crumb {
+  display: flex;
+}
+
+.crumbDivider {
+  margin: 0 8px;
+}
+
+.crumbLink {
+  color: #b8b8b8;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.crumbLink:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.crumbText {
+  color: #ffffff;
+}
+
+/* Text */
+.label,
+.title,
+.description {
+  max-width: 760px;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffde59;
+}
+
+.title {
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
+  color: #ffffff;
+}
+
+.description {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #c9c9c9;
+}
+
+/* The one button */
+.action {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 8px;
+  background-color: #ffde59;
+  color: #000000;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.2s ease;
+}
+
+.action:hover {
+  background-color: #ffe680;
+}
+
+.actionIcon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.crumbLink:focus-visible,
+.action:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* TABLET */
+@media (min-width: 768px) {
+  .hero {
+    padding: 56px 40px 48px;
+  }
+
+  .trail {
+    font-size: 14px;
+  }
+
+  .label {
+    font-size: 13px;
+  }
+
+  .title {
+    font-size: 48px;
+  }
+
+  .description {
+    font-size: 18px;
+  }
+
+  .action {
+    padding: 0 22px;
+  }
+}
+
+/* WIDE */
+@media (min-width: 1200px) {
+  .hero {
+    padding: 64px 100px 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crumbLink,
+  .action {
+    transition: none;
+  }
+}

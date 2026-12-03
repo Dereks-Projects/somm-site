@@ -1,8 +1,12 @@
 // app/encyclopedia/page.tsx
+// Purpose: The Encyclopedia landing page. The shared sub-page hero
+// (components/shared/PageHero.js) carries the h1; below it is one card per
+// letter, showing that letter's first and last terms.
 
 import Link from 'next/link'
 import Header from '../../components/layout/Header'
 import Footer from '../../components/layout/Footer'
+import PageHero from '../../components/shared/PageHero'
 import styles from './encyclopedia.module.css'
 
 // Import all letter data to get first/last terms
@@ -51,43 +55,45 @@ export default function EncyclopediaPage() {
   return (
     <>
       <Header />
-      <div className={styles.container}>
-        <div className={styles.content}>
-          <h1 className={styles.heading}>Encyclopedia</h1>
-          <p className={styles.subheading}>
-            Enjoy this collection of encyclopedia-style entries covering the world of beverages.
-          </p>
+      <main>
+        <PageHero
+          label="Reference"
+          title="Encyclopedia"
+          description="Enjoy this collection of encyclopedia-style entries covering the world of beverages."
+        />
+        <div className={styles.container}>
+          <div className={styles.content}>
+            <div className={styles.letterGrid}>
+              {letters.map((letter) => {
+                const terms = letterData[letter]
+                const firstTerm = terms[0]?.term || ''
+                const lastTerm = terms[terms.length - 1]?.term || ''
 
-          <div className={styles.letterGrid}>
-            {letters.map((letter) => {
-              const terms = letterData[letter]
-              const firstTerm = terms[0]?.term || ''
-              const lastTerm = terms[terms.length - 1]?.term || ''
+                return (
+                  <Link
+                    key={letter}
+                    href={`/encyclopedia/${letter.toLowerCase()}`}
+                    className={styles.letterCard}
+                  >
+                    <span className={styles.letter}>{letter}</span>
+                    <div className={styles.termRange}>
+                      <span className={styles.termFirst}>{firstTerm}</span>
+                      <span className={styles.termLast}>{lastTerm}</span>
+                    </div>
+                    <span className={styles.arrow}>→</span>
+                  </Link>
+                )
+              })}
+            </div>
 
-              return (
-                <Link 
-                  key={letter} 
-                  href={`/encyclopedia/${letter.toLowerCase()}`}
-                  className={styles.letterCard}
-                >
-                  <span className={styles.letter}>{letter}</span>
-                  <div className={styles.termRange}>
-                    <span className={styles.termFirst}>{firstTerm}</span>
-                    <span className={styles.termLast}>{lastTerm}</span>
-                  </div>
-                  <span className={styles.arrow}>→</span>
-                </Link>
-              )
-            })}
-          </div>
-
-          <div className={styles.navSection}>
-            <Link href="/" className={styles.navButton}>
-              ← Back to Home
-            </Link>
+            <div className={styles.navSection}>
+              <Link href="/" className={styles.navButton}>
+                ← Back to Home
+              </Link>
+            </div>
           </div>
         </div>
-      </div>
+      </main>
       <Footer />
     </>
   )

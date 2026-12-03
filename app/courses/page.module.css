@@ -1,43 +1,11 @@
-/* MOBILE FIRST - COURSE CATALOG PAGE */
+/* app/courses/page.module.css */
+/* Mobile first. Desktop at 768px. Wide at 1200px. */
+/* The card grid's side gutters match components/shared/PageHero.module.css. */
 
 .catalogMain {
   background-color: #fafafa;
   min-height: 100vh;
   padding-bottom: 60px;
-}
-
-/* ---- Header Section ---- */
-.catalogHeader {
-  background-color: #000000;
-  padding: 60px 20px 50px;
-  text-align: center;
-}
-
-.catalogLabel {
-  font-family: var(--font-montserrat);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 2.5px;
-  color: #ffde59;
-  margin-bottom: 14px;
-  text-transform: uppercase;
-}
-
-.catalogTitle {
-  font-family: var(--font-montserrat);
-  font-size: 34px;
-  font-weight: 700;
-  color: #ffffff;
-  margin-bottom: 16px;
-}
-
-.catalogDescription {
-  font-family: var(--font-inter);
-  font-size: 15px;
-  color: #b0b0b0;
-  line-height: 1.6;
-  max-width: 560px;
-  margin: 0 auto;
 }
 
 /* ---- Intro Callout ---- */
@@ -67,7 +35,7 @@
 
 /* ---- Card Grid ---- */
 .catalogGrid {
-  max-width: 1100px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 40px 20px 0;
   display: flex;
@@ -262,19 +230,6 @@
 
 /* ---- DESKTOP ---- */
 @media (min-width: 768px) {
-  .catalogHeader {
-    padding: 80px 40px 60px;
-  }
-
-  .catalogTitle {
-    font-size: 48px;
-  }
-
-  .catalogDescription {
-    font-size: 16px;
-    max-width: 620px;
-  }
-
   .catalogIntro {
     padding: 56px 40px 0;
   }
@@ -334,5 +289,13 @@
 
   .faqAnswer {
     font-size: 15px;
+  }
+}
+
+/* ---- WIDE: 100px gutters and 1240px cards, the same as the hero ---- */
+@media (min-width: 1200px) {
+  .catalogGrid {
+    max-width: 1440px;
+    padding: 50px 100px 0;
   }
 }

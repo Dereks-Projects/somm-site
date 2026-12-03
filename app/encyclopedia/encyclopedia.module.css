@@ -1,36 +1,21 @@
-/* MOBILE FIRST */
+/* app/encyclopedia/encyclopedia.module.css */
+/* Mobile first. Letters go 1, 2, 3, then 4 across at 768px, 1000px, and 1280px. */
+/* The side gutters match components/shared/PageHero.module.css (wide at 1200px). */
+
 .container {
   background-color: #fafafa;
   min-height: 100vh;
-  padding: 40px 20px;
+  padding: 32px 20px 40px;
 }
 
 .content {
-  max-width: 1200px;
+  max-width: 1240px;
   margin: 0 auto;
-}
-
-.heading {
-  font-size: 32px;
-  font-weight: 700;
-  text-align: center;
-  color: #000000;
-  margin-bottom: 16px;
-}
-
-.subheading {
-  font-size: 16px;
-  color: #555555;
-  text-align: center;
-  margin-bottom: 40px;
-  max-width: 500px;
-  margin-left: auto;
-  margin-right: auto;
 }
 
 .letterGrid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
 
@@ -111,21 +96,11 @@
 /* DESKTOP */
 @media (min-width: 768px) {
   .container {
-    padding: 80px 60px;
-  }
-
-  .heading {
-    font-size: 42px;
-  }
-
-  .subheading {
-    font-size: 18px;
-    margin-bottom: 60px;
+    padding: 48px 40px 80px;
   }
 
   .letterGrid {
-    grid-template-columns: repeat(4, 260px);
-    justify-content: center;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
   }
 
@@ -135,5 +110,26 @@
 
   .letter {
     font-size: 32px;
+  }
+}
+
+/* SMALL LAPTOP: 3-across */
+@media (min-width: 1000px) {
+  .letterGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* WIDE */
+@media (min-width: 1200px) {
+  .container {
+    padding: 48px 100px 80px;
+  }
+}
+
+/* DESKTOP: 4-across, as before */
+@media (min-width: 1280px) {
+  .letterGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

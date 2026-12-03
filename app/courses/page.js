@@ -1,7 +1,12 @@
 // app/courses/page.js
+// Purpose: The course catalog. The shared sub-page hero
+// (components/shared/PageHero.js) carries the h1; below it are the intro
+// callout, one card per course, and the FAQ. Course and FAQ structured data
+// are written into the page.
 
 import Header from '../../components/layout/Header';
 import Footer from '../../components/layout/Footer';
+import PageHero from '../../components/shared/PageHero';
 import ProjectsCTA from '../../components/ProjectsCTA';
 import { getAllCourses } from '../../data/getCourseData';
 import Link from 'next/link';
@@ -99,13 +104,11 @@ export default function CourseCatalog() {
       <div>
         <Header />
         <main className={styles.catalogMain}>
-          <div className={styles.catalogHeader}>
-            <p className={styles.catalogLabel}>SOMM.SITE</p>
-            <h1 className={styles.catalogTitle}>Free Sommelier Courses & Wine Education</h1>
-            <p className={styles.catalogDescription}>
-              Professional education in wine, sommelier practice, and beverage management. Free, comprehensive, and built for the wine community.
-            </p>
-          </div>
+          <PageHero
+            label="Course Catalog"
+            title="Free Sommelier Courses & Wine Education"
+            description="Professional education in wine, sommelier practice, and beverage management. Free, comprehensive, and built for the wine community."
+          />
 
           <div className={styles.catalogIntro}>
             <p className={styles.catalogIntroText}>

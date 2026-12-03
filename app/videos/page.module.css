@@ -1,4 +1,6 @@
-/* app/videos/page.module.css — Mobile first */
+/* app/videos/page.module.css */
+/* Mobile first. Desktop at 768px. Wide at 1200px. */
+/* The side gutters match components/shared/PageHero.module.css, so the grid lines up under the hero text. */
 
 .container {
   background-color: #fafafa;
@@ -8,16 +10,7 @@
 .content {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 40px 20px;
-}
-
-.heading {
-  font-family: var(--font-montserrat), sans-serif;
-  font-size: 28px;
-  font-weight: 700;
-  text-align: center;
-  color: #000000;
-  margin: 0 0 32px 0;
+  padding: 32px 20px 40px;
 }
 
 /* Mobile: 2-across. */
@@ -36,16 +29,19 @@
 /* Desktop: 4-across (exact double of mobile). */
 @media (min-width: 768px) {
   .content {
-    padding: 60px 40px;
-  }
-
-  .heading {
-    font-size: 36px;
-    margin-bottom: 48px;
+    padding: 48px 40px 60px;
   }
 
   .grid {
     grid-template-columns: repeat(4, 1fr);
     gap: 24px;
+  }
+}
+
+/* Wide: 100px gutters and a 1240px grid, the same as the hero. */
+@media (min-width: 1200px) {
+  .content {
+    max-width: 1440px;
+    padding: 48px 100px 60px;
   }
 }
