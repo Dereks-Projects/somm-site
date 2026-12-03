@@ -150,27 +150,33 @@ export default function CourseCatalog() {
             <h2 className={styles.faqTitle}>Frequently Asked Questions</h2>
             <div className={styles.faqList}>
               <details className={styles.faqItem}>
-                <summary className={styles.faqQuestion}>Are these courses free?</summary>
+                <summary className={styles.faqQuestion}>Are these courses completely free?</summary>
                 <p className={styles.faqAnswer}>
-                  Yes. Every course on Somm.Site is completely free with no paywalls, subscriptions, or hidden costs. Our mission is to make wine and sommelier education accessible to everyone in the hospitality community. look for these offerings to evolve and expand over time, with new courses and lessons added regularly.
+                  Yes. Every course on Somm.Site is completely free with no paywalls, subscriptions, or hidden costs. Our mission is to make beverage education accessible to everyone in the hospitality community. Look for these offerings to evolve and expand over time, with new courses and lessons added regularly.
                 </p>
               </details>
               <details className={styles.faqItem}>
                 <summary className={styles.faqQuestion}>Who are these wine courses designed for?</summary>
                 <p className={styles.faqAnswer}>
-                  Our courses serve learners at every level, from someone beginning their wine education to experienced sommeliers and beverage directors looking for structured reference material. The Introduction to Wine course is built for beginners, The Sommelier Position targets working wine service professionals, and the Beverage Management Proseminar is designed for current and aspiring wine and beverage directors.
+                  Our courses serve learners at every level, from someone beginning their wine education to experienced sommeliers and beverage directors looking for structured reference material. The Introduction to Wine course is built for beginners, The Sommelier Position targets working wine service professionals, and the Beverage Management Proseminar is designed for current and aspiring managers and directors.
                 </p>
               </details>
               <details className={styles.faqItem}>
-                <summary className={styles.faqQuestion}>Do these courses prepare me for sommelier certification exams?</summary>
+                <summary className={styles.faqQuestion}>Do these courses prepare me for beverage certification exams?</summary>
                 <p className={styles.faqAnswer}>
-                  Our courses build foundational and intermediate wine knowledge that supports preparation for, but is not affiliated with, certification exams. They cover grape varieties, wine regions, tasting methodology, service technique, and beverage program management. While no online course replaces hands-on practice and experience, these lessons provide the theoretical framework that certification study requires.
+                  Yes. Our courses build foundational and intermediate wine knowledge that supports preparation for certification exams. They cover grape varieties, wine regions, tasting methodology, service technique, and beverage program management. While no online course replaces hands-on practice and experience, these lessons provide the theoretical framework that certification study requires.
                 </p>
               </details>
               <details className={styles.faqItem}>
                 <summary className={styles.faqQuestion}>How long does each course take to complete?</summary>
                 <p className={styles.faqAnswer}>
-                  The Introduction to Wine course contains 9 lessons and takes approximately 2 hours to complete. The Sommelier Position and Beverage Management Proseminar courses each contain 6 lessons and take approximately 2.5 hours.
+                  The Introduction to Wine course contains 9 lessons and takes approximately 3 hours to complete. The Sommelier Position and Beverage Management Proseminar courses each contain 6 lessons and take approximately 2.5 hours.
+                </p>
+              </details>
+               <details className={styles.faqItem}>
+                <summary className={styles.faqQuestion}>Which organization are you affiliated with?</summary>
+                <p className={styles.faqAnswer}>
+                  We are an independent educational resource and are not affiliated with any certification body. Our courses are designed to provide foundational and intermediate knowledge that supports preparation for certification exams, but they are not a substitute for hands-on practice or formal training.
                 </p>
               </details>
             </div>

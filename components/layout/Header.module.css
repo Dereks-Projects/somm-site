@@ -1,4 +1,5 @@
-/* MOBILE FIRST - HEADER STYLES */
+/* components/layout/Header.module.css */
+/* Mobile first. Desktop at 768px. Wide drawer at 1200px. */
 
 .header {
   background-color: #000000;
@@ -20,7 +21,10 @@
   text-align: center;
 }
 
+/* An h1 on the homepage and a span elsewhere, so the font is set here */
 .logo {
+  display: block;
+  font-family: var(--font-montserrat), sans-serif;
   font-size: 23px;
   font-weight: 700;
   color: white;
@@ -37,14 +41,14 @@
 }
 
 /* ===========================================
-   CHEVRON / X BUTTON — LEFT SIDE
+   WINE ENGINE BUTTON (glass / X, icon only), LEFT SIDE
    =========================================== */
 
-.portfolioButton {
+.engineButton {
   background: none;
   border: none;
   cursor: pointer;
-  padding: 10px;
+  padding: 0;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -52,16 +56,28 @@
   height: 40px;
   grid-column: 1;
   z-index: 1002;
+  color: #ffde59;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.portfolioIcon {
-  width: 22px;
-  height: 22px;
+.engineButtonOpen {
   color: #ffffff;
 }
 
+.engineButton:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.engineIcon {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
 /* ===========================================
-   OVERLAY (shared by both panels)
+   OVERLAY (shared by both drawers)
    =========================================== */
 
 .overlay {
@@ -83,102 +99,108 @@
 }
 
 /* ===========================================
-   PORTFOLIO PANEL (slides from LEFT, below header)
+   WINE ENGINE DRAWER (slides from LEFT, below header)
+   The --drawer values are also read by
+   components/wine-engine/WineEngine.module.css.
    =========================================== */
 
-.portfolioPanel {
+.drawer {
+  --drawer-pad-top: 24px;
+  --drawer-pad-start: 20px;
+  --drawer-pad-end: 20px;
   position: fixed;
   top: 64px;
-  left: -100%;
+  left: 0;
+  width: 100%;
   height: calc(100vh - 64px);
-  width: 320px;
+  height: calc(100dvh - 64px);
   background-color: #000000;
   z-index: 1000;
-  padding: 30px 40px 40px 40px;
-  overflow-y: auto;
-  transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), width 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0s linear 0.4s;
   font-family: var(--font-inter), sans-serif;
 }
 
-.portfolioPanelOpen {
-  left: 0;
+.drawerOpen {
+  transform: translateX(0);
+  visibility: visible;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.3);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), width 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0s linear 0s;
 }
 
-.portfolioContent {
+/* Shown until the engine has loaded */
+.drawerShell {
+  height: 100%;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
+  gap: 22px;
+  padding: var(--drawer-pad-top) var(--drawer-pad-end) 32px var(--drawer-pad-start);
+}
+
+.drawerMessage {
+  font-size: 16px;
+  line-height: 1.55;
+  color: #d6d6d6;
 }
 
 /* ===========================================
-   PORTFOLIO PANEL CONTENT
+   DRAWER CREDITS
    =========================================== */
 
-.portfolioLabel {
-  font-size: 12px;
-  font-weight: 500;
-  color: #ffde59;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin-bottom: 20px;
-}
-
-.portfolioLinks {
+.credits {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  margin-bottom: 28px;
+  gap: 12px;
 }
 
-.portfolioItem {
-  text-decoration: none;
-  display: block;
-}
-
-.portfolioSiteName {
-  font-size: 17px;
-  font-weight: 600;
-  color: #ffffff;
-  transition: color 0.2s ease;
-  margin-bottom: 2px;
-}
-
-.portfolioItem:hover .portfolioSiteName {
-  color: #ffde59;
-}
-
-.portfolioSiteDesc {
-  font-size: 13px;
-  font-weight: 400;
-  color: #999999;
-}
-
-.portfolioDivider {
-  width: 100%;
-  height: 1px;
-  background-color: #ffde59;
-  margin-bottom: 28px;
-}
-
-.presentedByLabel {
+.poweredLink {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 12px;
-  font-weight: 500;
-  color: #ffde59;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin-bottom: 8px;
+  line-height: 1.4;
+  color: #b8b8b8;
+  text-decoration: none;
+  transition: color 0.2s ease;
 }
 
-.parentCompanyLink {
+.poweredName {
   font-size: 14px;
   font-weight: 600;
   color: #ffffff;
+  transition: color 0.2s ease;
+}
+
+.creditsRule {
+  height: 1px;
+  background-color: #ffde59;
+}
+
+.presentedLink {
+  align-self: flex-start;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #b8b8b8;
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
-.parentCompanyLink:hover {
+.poweredLink:hover,
+.poweredLink:hover .poweredName,
+.presentedLink:hover {
   color: #ffde59;
+}
+
+.poweredLink:focus-visible,
+.presentedLink:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
 }
 
 /* DESKTOP */
@@ -196,40 +218,34 @@
     font-weight: 700;
   }
 
-  .portfolioPanel {
+  .drawer {
+    --drawer-width: 560px;
+    --drawer-results-width: 480px;
+    --drawer-pad-top: 32px;
+    --drawer-pad-start: 100px;
+    --drawer-pad-end: 44px;
     top: 60px;
     height: calc(100vh - 60px);
-    width: 400px;
-    padding: 40px 50px 50px 50px;
+    height: calc(100dvh - 60px);
+    width: var(--drawer-width);
+    max-width: 100%;
   }
 
-  .portfolioLabel {
-    font-size: 15px;
-    margin-bottom: 24px;
+  .drawerShell {
+    padding-bottom: 40px;
   }
+}
 
-  .portfolioLinks {
-    gap: 24px;
-    margin-bottom: 32px;
+/* WIDE: once wines are showing, the drawer opens further for a results column */
+@media (min-width: 1200px) {
+  .drawerWide {
+    width: calc(var(--drawer-width) + var(--drawer-results-width));
   }
+}
 
-  .portfolioSiteName {
-    font-size: 18px;
-  }
-
-  .portfolioSiteDesc {
-    font-size: 14px;
-  }
-
-  .portfolioDivider {
-    margin-bottom: 32px;
-  }
-
-  .presentedByLabel {
-    font-size: 15px;
-  }
-
-  .parentCompanyLink {
-    font-size: 18px;
+@media (prefers-reduced-motion: reduce) {
+  .drawer,
+  .drawerOpen {
+    transition: none;
   }
 }

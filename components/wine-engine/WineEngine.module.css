@@ -1,0 +1,460 @@
+/* components/wine-engine/WineEngine.module.css */
+/* Phones first. 768px: larger headline and glass. 1200px: .split puts the results beside the dials. */
+/* Inter throughout; Montserrat only on the headline and the wine names. */
+/* The --drawer values are set on .drawer in components/layout/Header.module.css. */
+
+.engine {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #3a3a3a #000000;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: var(--drawer-pad-top, 24px) var(--drawer-pad-end, 20px)
+    calc(32px + env(safe-area-inset-bottom, 0px)) var(--drawer-pad-start, 20px);
+  color: #ffffff;
+  font-family: var(--font-inter), sans-serif;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Invitation and glass */
+.intro {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.introText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffde59;
+}
+
+.headline {
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+  color: #ffffff;
+}
+
+.lead {
+  font-size: 15px;
+  line-height: 1.5;
+  text-wrap: balance;
+  color: #d6d6d6;
+}
+
+.glass {
+  width: 64px;
+  height: 93px;
+  flex-shrink: 0;
+}
+
+.glassLine {
+  stroke: #ffffff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The wine is a block that slides up inside the bowl. 80 is the empty glass. */
+.liquid {
+  fill: #000000;
+  transform: translateY(80px);
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), fill 0.4s ease;
+}
+
+.levelLighter { transform: translateY(46px); }
+.levelMiddle { transform: translateY(38px); }
+.levelFuller { transform: translateY(30px); }
+
+.whiteLighter { fill: #eef2b0; }
+.whiteMiddle { fill: #f1e38a; }
+.whiteFuller { fill: #e3bf45; }
+.redLighter { fill: #b3243a; }
+.redMiddle { fill: #8f1a2b; }
+.redFuller { fill: #5c0f24; }
+
+/* Dials */
+.dials {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dial {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dialLabel {
+  width: 70px;
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #b8b8b8;
+}
+
+.dialOptions {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.option {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 1px solid #3a3a3a;
+  border-radius: 8px;
+  background-color: #161616;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.optionOn {
+  border-color: #ffde59;
+  background-color: #ffde59;
+  color: #000000;
+}
+
+.note {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #b8b8b8;
+}
+
+/* How many wines match, and Reset */
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 57px;
+  padding-top: 16px;
+  border-top: 1px solid #2c2c2c;
+}
+
+.count {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.countNumber {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #ffde59;
+}
+
+.reset {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid #6e6e6e;
+  border-radius: 8px;
+  background-color: transparent;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.2s ease;
+}
+
+/* Results */
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cardGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.groupHeading {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.cardGroup + .cardGroup .groupHeading {
+  padding-top: 10px;
+}
+
+.card {
+  border: 1px solid #2c2c2c;
+  border-radius: 8px;
+  background-color: #111111;
+  overflow: hidden;
+}
+
+.cardToggle {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  border: 0;
+  background-color: transparent;
+  color: #ffffff;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cardNumber {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.7;
+  font-variant-numeric: tabular-nums;
+  color: #ffde59;
+}
+
+.cardSummary {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cardName {
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  padding: 2px 8px;
+  border: 1px solid #3a3a3a;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: #c4c4c4;
+}
+
+.tagHit {
+  border-color: #ffde59;
+  color: #ffde59;
+}
+
+/* A setting that differs is dashed and white */
+.tagMiss {
+  border-style: dashed;
+  border-color: #b8b8b8;
+  color: #ffffff;
+}
+
+.difference {
+  font-size: 13px;
+  line-height: 1.4;
+  color: #e0e0e0;
+}
+
+.cardChevron {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #ffde59;
+  transition: transform 0.2s ease;
+}
+
+.cardChevronOpen {
+  transform: rotate(180deg);
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 16px 18px;
+  border-top: 1px solid #2c2c2c;
+}
+
+.description {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #ffffff;
+}
+
+.descriptionMore {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #c4c4c4;
+}
+
+.chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Style notes: filled gray pills, so they never read as the outlined match tags above */
+.chip {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background-color: #2a2a2a;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #ffffff;
+}
+
+.creditsSlot {
+  padding-top: 14px;
+}
+
+/* Keyboard focus */
+.option:focus-visible,
+.reset:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.cardToggle:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: -3px;
+  border-radius: 8px;
+}
+
+@media (hover: hover) {
+  .option:hover {
+    border-color: #ffde59;
+  }
+
+  .reset:hover {
+    border-color: #ffffff;
+  }
+
+  .cardToggle:hover .cardName {
+    color: #ffde59;
+  }
+}
+
+/* TABLET AND DESKTOP */
+@media (min-width: 768px) {
+  .engine {
+    padding-bottom: 40px;
+  }
+
+  .headline {
+    font-size: 26px;
+  }
+
+  .glass {
+    width: 76px;
+    height: 111px;
+  }
+}
+
+/* WIDE: dials stay put on the left, results get their own scrolling column */
+@media (min-width: 1200px) {
+  .split {
+    display: grid;
+    grid-template-columns: var(--drawer-width, 560px) var(--drawer-results-width, 480px);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .split .controls,
+  .split .results {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #3a3a3a #000000;
+  }
+
+  .split .controls {
+    grid-column: 1;
+    grid-row: 1;
+    padding: var(--drawer-pad-top, 32px) var(--drawer-pad-end, 44px) 24px var(--drawer-pad-start, 100px);
+  }
+
+  .split .creditsSlot {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 0 var(--drawer-pad-end, 44px) 32px var(--drawer-pad-start, 100px);
+  }
+
+  .split .results {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    padding: 32px 40px 40px 32px;
+    border-left: 1px solid #222222;
+  }
+}
+
+/* WIDE BUT SHORT (small laptops): tighter spacing so the dials fit without scrolling */
+@media (min-width: 1200px) and (max-height: 720px) {
+  .split .controls {
+    gap: 16px;
+    padding-top: 24px;
+    padding-bottom: 12px;
+  }
+
+  .split .creditsSlot {
+    padding-bottom: 20px;
+  }
+
+  .split .results {
+    padding-top: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid,
+  .option,
+  .reset,
+  .cardChevron {
+    transition: none;
+  }
+}

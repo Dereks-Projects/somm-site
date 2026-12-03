@@ -1,53 +1,193 @@
-'use client'
+// components/layout/Header.js
+// Site header: the Wine Suggestion Engine button (a wine glass, left), the
+// logo (center), and the hamburger menu (right), plus the dark overlay behind
+// either drawer.
+//
+// The engine (components/wine-engine/WineEngine.js) and its wine data load as
+// a separate chunk the first time the drawer opens, so no page carries them.
+// The two credit links under the tool are written here instead, so they are
+// part of every page's HTML.
+//
+// The logo is the page's h1 on the homepage only. Every other page has its
+// own h1, so there the logo is plain text.
 
-import { useState } from 'react'
-import Link from 'next/link'
-import HamburgerMenu from './HamburgerMenu'
-import styles from './Header.module.css'
+'use client';
+
+import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import HamburgerMenu from './HamburgerMenu';
+import { trackEvent } from '../../lib/analytics';
+import styles from './Header.module.css';
+
+const WineEngine = lazy(() => import('../wine-engine/WineEngine'));
+
+const DRAWER_ID = 'wine-engine-drawer';
+const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
+
+// "Powered by Somm.Tips" and "Presented by Informative Media". Both are our
+// own sites, so the links pass the referrer and Somm.Tips analytics can see
+// that the visit came from Somm.Site.
+function DrawerCredits() {
+  return (
+    <div className={styles.credits}>
+      <a
+        href="https://somm.tips"
+        target="_blank"
+        rel="noopener"
+        className={styles.poweredLink}
+        onClick={() => trackEvent('somm_tips_click', { link_location: 'wine_engine' })}
+      >
+        <span>
+          Powered by <span className={styles.poweredName}>Somm.Tips</span>
+        </span>
+      </a>
+      <div className={styles.creditsRule} />
+      <a
+        href="https://informativemedia.com"
+        target="_blank"
+        rel="noopener"
+        className={styles.presentedLink}
+      >
+        Presented by Informative Media
+      </a>
+    </div>
+  );
+}
+
+// What the drawer shows before the engine has loaded, and if it cannot load.
+function DrawerShell({ message = null }) {
+  return (
+    <div className={styles.drawerShell}>
+      {message && <p className={styles.drawerMessage} role="status">{message}</p>}
+      <DrawerCredits />
+    </div>
+  );
+}
+
+// If the engine's chunk cannot be fetched (for example the visitor went
+// offline), the drawer shows a short message and the rest of the page is
+// untouched.
+class EngineBoundary extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { failed: false };
+  }
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    if (this.state.failed) {
+      return <DrawerShell message="The Wine Suggestion Engine did not load. Refresh the page to try again." />;
+    }
+    return this.props.children;
+  }
+}
 
 export default function Header() {
-  const [isPortfolioOpen, setIsPortfolioOpen] = useState(false)
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const pathname = usePathname();
+  const [isEngineOpen, setIsEngineOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  // Turns true on the first open and stays true, so the engine loads once.
+  const [engineRequested, setEngineRequested] = useState(false);
+  const [engineHasResults, setEngineHasResults] = useState(false);
 
-  const togglePortfolio = () => {
-    if (isMenuOpen) setIsMenuOpen(false)
-    setIsPortfolioOpen(!isPortfolioOpen)
-  }
+  const engineButtonRef = useRef(null);
+  const drawerRef = useRef(null);
+
+  const toggleEngine = () => {
+    if (isMenuOpen) setIsMenuOpen(false);
+    if (!isEngineOpen) {
+      setEngineRequested(true);
+      trackEvent('wine_engine_open');
+    }
+    setIsEngineOpen(!isEngineOpen);
+  };
 
   const toggleMenu = () => {
-    if (isPortfolioOpen) setIsPortfolioOpen(false)
-    setIsMenuOpen(!isMenuOpen)
-  }
+    if (isEngineOpen) setIsEngineOpen(false);
+    setIsMenuOpen(!isMenuOpen);
+  };
 
-  const closeAll = () => {
-    setIsMenuOpen(false)
-    setIsPortfolioOpen(false)
-  }
+  const closeAll = useCallback(() => {
+    setIsMenuOpen(false);
+    setIsEngineOpen(false);
+  }, []);
 
-  const isOverlayActive = isMenuOpen || isPortfolioOpen
+  // While the engine drawer is open: Escape closes it, and Tab moves between
+  // the close button and the drawer's own controls only.
+  useEffect(() => {
+    if (!isEngineOpen) return undefined;
+
+    const handleKeyDown = (event) => {
+      const button = engineButtonRef.current;
+      const drawer = drawerRef.current;
+      if (!button || !drawer) return;
+
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setIsEngineOpen(false);
+        button.focus();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+
+      const stops = [button, ...drawer.querySelectorAll(FOCUSABLE)].filter(
+        (element) => element.getClientRects().length > 0
+      );
+      const current = stops.indexOf(document.activeElement);
+      const step = event.shiftKey ? -1 : 1;
+      let next = current + step;
+      if (current === -1) next = event.shiftKey ? stops.length - 1 : 0;
+      if (next < 0) next = stops.length - 1;
+      if (next >= stops.length) next = 0;
+
+      event.preventDefault();
+      stops[next].focus();
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [isEngineOpen]);
+
+  const isOverlayActive = isMenuOpen || isEngineOpen;
+  const LogoTag = pathname === '/' ? 'h1' : 'span';
+
+  const engineButtonClass = isEngineOpen
+    ? `${styles.engineButton} ${styles.engineButtonOpen}`
+    : styles.engineButton;
+
+  let drawerClass = styles.drawer;
+  if (isEngineOpen) drawerClass += ` ${styles.drawerOpen}`;
+  if (engineHasResults) drawerClass += ` ${styles.drawerWide}`;
 
   return (
     <>
       <header className={styles.header}>
         <button
-          className={styles.portfolioButton}
-          onClick={togglePortfolio}
-          aria-label={isPortfolioOpen ? 'Close portfolio menu' : 'Open portfolio menu'}
-          aria-expanded={isPortfolioOpen}
+          ref={engineButtonRef}
+          type="button"
+          className={engineButtonClass}
+          onClick={toggleEngine}
+          aria-label={isEngineOpen ? 'Close the Wine Suggestion Engine' : 'Open the Wine Suggestion Engine'}
+          aria-expanded={isEngineOpen}
+          aria-controls={DRAWER_ID}
         >
-          {isPortfolioOpen ? (
-            <svg className={styles.portfolioIcon} width="22" height="22" viewBox="0 0 24 24" fill="none">
-              <path d="M18 6L6 18M6 6l12 12" stroke="white" strokeWidth="2" strokeLinecap="round"/>
+          {isEngineOpen ? (
+            <svg className={styles.engineIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" focusable="false">
+              <path d="M6 6l12 12M18 6L6 18" />
             </svg>
           ) : (
-            <svg className={styles.portfolioIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <polyline points="6 9 12 15 18 9" />
+            <svg className={styles.engineIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+              <path d="M7 3h10c.4 5.2-1.8 9-5 9S6.6 8.2 7 3zM12 12v8M8 21h8" />
             </svg>
           )}
         </button>
 
-        <Link href="/" className={styles.logoLink}>
-          <h1 className={styles.logo}>Somm<span className={styles.logoDot}>.</span>Site</h1>
+        <Link href="/" className={styles.logoLink} onClick={closeAll}>
+          <LogoTag className={styles.logo}>Somm<span className={styles.logoDot}>.</span>Site</LogoTag>
         </Link>
 
         <HamburgerMenu
@@ -57,7 +197,7 @@ export default function Header() {
         />
       </header>
 
-      {/* Overlay — outside header */}
+      {/* Overlay: outside the header, shared by both drawers */}
       <div
         className={`${styles.overlay} ${isOverlayActive ? styles.overlayVisible : ''}`}
         onClick={closeAll}
@@ -65,75 +205,30 @@ export default function Header() {
         tabIndex={-1}
       />
 
-      {/* Portfolio panel — outside header, slides from left */}
-      <nav
-        className={`${styles.portfolioPanel} ${isPortfolioOpen ? styles.portfolioPanelOpen : ''}`}
-        aria-hidden={!isPortfolioOpen}
+      {/* Wine Suggestion Engine drawer: outside the header, slides from the left */}
+      <div
+        id={DRAWER_ID}
+        ref={drawerRef}
+        role="dialog"
+        aria-label="Wine Suggestion Engine"
+        className={drawerClass}
+        inert={!isEngineOpen}
       >
-        <div className={styles.portfolioContent}>
-          <div className={styles.portfolioLabel}>Our Portfolio</div>
-          <div className={styles.portfolioLinks}>
-            <a
-              href="https://somm.tips"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.portfolioItem}
-              onClick={closeAll}
-              tabIndex={isPortfolioOpen ? 0 : -1}
-            >
-              <div className={styles.portfolioSiteName}>Somm.Tips</div>
-              <div className={styles.portfolioSiteDesc}>Wine Pairings & Shopping Insights</div>
-            </a>
-            <a
-              href="https://beverage.fyi"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.portfolioItem}
-              onClick={closeAll}
-              tabIndex={isPortfolioOpen ? 0 : -1}
-            >
-              <div className={styles.portfolioSiteName}>Beverage.fyi</div>
-              <div className={styles.portfolioSiteDesc}>Online Beverage Magazine</div>
-            </a>
-            <a
-              href="https://hospitality.fyi"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.portfolioItem}
-              onClick={closeAll}
-              tabIndex={isPortfolioOpen ? 0 : -1}
-            >
-              <div className={styles.portfolioSiteName}>Hospitality.fyi</div>
-              <div className={styles.portfolioSiteDesc}>Online Hospitality Magazine</div>
-            </a>
-            <a
-              href="https://restaurantstandards.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.portfolioItem}
-              onClick={closeAll}
-              tabIndex={isPortfolioOpen ? 0 : -1}
-            >
-              <div className={styles.portfolioSiteName}>RestaurantStandards.com</div>
-              <div className={styles.portfolioSiteDesc}>Training & Development</div>
-            </a>
-          </div>
-          <div className={styles.portfolioDivider}></div>
-          <div className={styles.presentedByLabel}>Presented By</div>
-          <a
-            href="https://informativemedia.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.parentCompanyLink}
-            onClick={closeAll}
-            tabIndex={isPortfolioOpen ? 0 : -1}
-          >
-            Informative Media
-          </a>
-        </div>
-      </nav>
+        {engineRequested ? (
+          <EngineBoundary>
+            <Suspense fallback={<DrawerShell message="Loading the wines." />}>
+              <WineEngine
+                credits={<DrawerCredits />}
+                onResultsChange={setEngineHasResults}
+              />
+            </Suspense>
+          </EngineBoundary>
+        ) : (
+          <DrawerShell />
+        )}
+      </div>
 
       <div className={styles.headerSpacer}></div>
     </>
-  )
+  );
 }

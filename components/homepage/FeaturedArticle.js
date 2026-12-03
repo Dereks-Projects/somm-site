@@ -1,4 +1,6 @@
 // components/homepage/FeaturedArticle.js
+// The large featured article at the top of the homepage. Its title is an h2:
+// the homepage's one h1 is the Somm.Site logo in components/layout/Header.js.
 
 import Image from 'next/image';
 import Link from 'next/link';
@@ -41,7 +43,7 @@ export default function FeaturedArticle({ article }) {
         )}
 
         <Link href={`/articles/${article.slug.current}`} className={styles.titleLink}>
-          <h1 className={styles.title}>{article.title}</h1>
+          <h2 className={styles.title}>{article.title}</h2>
         </Link>
 
         {article.subtitle && (
