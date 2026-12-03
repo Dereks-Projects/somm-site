@@ -5,13 +5,16 @@
 // lesson) it returns to that section's main page. Also renders the site-wide
 // floating back-to-top button and a spacer so the bar never covers the footer.
 // Mounted once in app/layout.js. Hidden on the full-screen video feed and in
-// Sanity Studio.
+// Sanity Studio. The bar slides out of view while the reader scrolls down and
+// returns when they scroll up, together with the header
+// (lib/useHideOnScroll.js); the back-to-top button drops down with it.
 
 'use client';
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import ScrollToTop from '../shared/ScrollToTop';
+import { isKeyboardFocus, revealBars, useHideOnScroll } from '../../lib/useHideOnScroll';
 import styles from './MobileNav.module.css';
 
 const HIDDEN_ON = ['/studio', '/videos/scroll'];
@@ -76,15 +79,25 @@ function isInSection(pathname, href) {
 
 export default function MobileNav() {
   const pathname = usePathname() || '/';
+  const scrolledAway = useHideOnScroll();
 
   if (HIDDEN_ON.some((path) => isInSection(pathname, path))) return null;
+
+  // A keyboard user who tabs into the hidden bar gets it back.
+  const handleFocus = (event) => {
+    if (isKeyboardFocus(event.target)) revealBars();
+  };
 
   return (
     <>
       <div className={styles.spacer} aria-hidden="true" />
-      <ScrollToTop />
+      <ScrollToTop lowered={scrolledAway} />
 
-      <nav className={styles.nav} aria-label="Main">
+      <nav
+        className={scrolledAway ? `${styles.nav} ${styles.navHidden}` : styles.nav}
+        aria-label="Main"
+        onFocus={handleFocus}
+      >
         {TABS.map((tab) => {
           const active = isInSection(pathname, tab.href);
           const onMainPage = pathname === tab.href;

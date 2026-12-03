@@ -10,6 +10,10 @@
 //
 // The logo is the page's h1 on the homepage only. Every other page has its
 // own h1, so there the logo is plain text.
+//
+// On phones the header slides out of view while the reader scrolls down and
+// returns when they scroll up (lib/useHideOnScroll.js). It always stays put
+// while either drawer is open.
 
 'use client';
 
@@ -18,6 +22,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import HamburgerMenu from './HamburgerMenu';
 import { trackEvent } from '../../lib/analytics';
+import { isKeyboardFocus, revealBars, useHideOnScroll } from '../../lib/useHideOnScroll';
 import styles from './Header.module.css';
 
 const WineEngine = lazy(() => import('../wine-engine/WineEngine'));
@@ -94,10 +99,13 @@ export default function Header() {
   const [engineRequested, setEngineRequested] = useState(false);
   const [engineHasResults, setEngineHasResults] = useState(false);
 
+  const scrolledAway = useHideOnScroll();
+
   const engineButtonRef = useRef(null);
   const drawerRef = useRef(null);
 
   const toggleEngine = () => {
+    revealBars();
     if (isMenuOpen) setIsMenuOpen(false);
     if (!isEngineOpen) {
       setEngineRequested(true);
@@ -107,11 +115,13 @@ export default function Header() {
   };
 
   const toggleMenu = () => {
+    revealBars();
     if (isEngineOpen) setIsEngineOpen(false);
     setIsMenuOpen(!isMenuOpen);
   };
 
   const closeAll = useCallback(() => {
+    revealBars();
     setIsMenuOpen(false);
     setIsEngineOpen(false);
   }, []);
@@ -128,6 +138,7 @@ export default function Header() {
 
       if (event.key === 'Escape') {
         event.preventDefault();
+        revealBars();
         setIsEngineOpen(false);
         button.focus();
         return;
@@ -153,7 +164,13 @@ export default function Header() {
   }, [isEngineOpen]);
 
   const isOverlayActive = isMenuOpen || isEngineOpen;
+  const isHeaderHidden = scrolledAway && !isOverlayActive;
   const LogoTag = pathname === '/' ? 'h1' : 'span';
+
+  // A keyboard user who tabs into the hidden header gets it back.
+  const handleHeaderFocus = (event) => {
+    if (isKeyboardFocus(event.target)) revealBars();
+  };
 
   const engineButtonClass = isEngineOpen
     ? `${styles.engineButton} ${styles.engineButtonOpen}`
@@ -165,7 +182,10 @@ export default function Header() {
 
   return (
     <>
-      <header className={styles.header}>
+      <header
+        className={isHeaderHidden ? `${styles.header} ${styles.headerHidden}` : styles.header}
+        onFocus={handleHeaderFocus}
+      >
         <button
           ref={engineButtonRef}
           type="button"

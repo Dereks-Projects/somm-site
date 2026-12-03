@@ -13,6 +13,14 @@
   right: 0;
   width: 100%;
   z-index: 1001;
+  transition: transform 0.3s ease;
+}
+
+/* Phones: slides up while the reader scrolls down. The showing state must   */
+/* have no transform at all, or the menu panel inside the header loses its   */
+/* place on screen.                                                          */
+.headerHidden {
+  transform: translateY(-100%);
 }
 
 .logoLink {
@@ -209,6 +217,10 @@
     padding: 11px 100px;
   }
 
+  .headerHidden {
+    transform: none;
+  }
+
   .headerSpacer {
     height: 60px;
   }
@@ -244,6 +256,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .header,
   .drawer,
   .drawerOpen {
     transition: none;

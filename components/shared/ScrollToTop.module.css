@@ -20,13 +20,18 @@
   opacity: 0;
   visibility: hidden;
   transform: translateY(8px);
-  transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease, background-color 0.2s ease;
+  transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.3s ease, background-color 0.2s ease;
 }
 
 .visible {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
+}
+
+/* The nav bar has slid away: drop by its 64px so the button stays 16px above the edge */
+.visible.lowered {
+  transform: translateY(64px);
 }
 
 .button:hover {
@@ -37,5 +42,11 @@
 @media (min-width: 768px) {
   .button {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: opacity 0.25s ease, visibility 0.25s ease, background-color 0.2s ease;
   }
 }

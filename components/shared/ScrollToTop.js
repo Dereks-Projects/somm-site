@@ -2,14 +2,15 @@
 // Purpose: A floating "back to top" button. Mobile only, bottom-right just above
 // the mobile nav bar, fades in once the reader has scrolled down, smooth-scrolls
 // to the top on tap. Rendered once site-wide by components/layout/MobileNav.js,
-// so it appears on every page where the nav does.
+// so it appears on every page where the nav does. When the nav bar slides
+// away ("lowered"), the button drops down to sit just above the screen edge.
 
 'use client';
 
 import { useState, useEffect } from 'react';
 import styles from './ScrollToTop.module.css';
 
-export default function ScrollToTop() {
+export default function ScrollToTop({ lowered = false }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -26,7 +27,7 @@ export default function ScrollToTop() {
   return (
     <button
       type="button"
-      className={`${styles.button} ${visible ? styles.visible : ''}`}
+      className={`${styles.button} ${visible ? styles.visible : ''} ${lowered ? styles.lowered : ''}`}
       onClick={toTop}
       aria-label="Back to top"
     >
