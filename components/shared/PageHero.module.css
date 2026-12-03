@@ -113,6 +113,13 @@
   flex-shrink: 0;
 }
 
+/* A page's own content, such as filter links */
+.extra {
+  align-self: stretch;
+  min-width: 0;
+  margin-top: 8px;
+}
+
 .crumbLink:focus-visible,
 .action:focus-visible {
   outline: 3px solid #ffffff;

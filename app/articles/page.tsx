@@ -4,6 +4,7 @@ import { client } from '../../sanity/lib/client';
 import Header from '../../components/layout/Header';
 import Footer from '../../components/layout/Footer';
 import ArticleCard from '../../components/homepage/ArticleCard';
+import PageHero from '../../components/shared/PageHero';
 import Link from 'next/link';
 import styles from './articles.module.css';
 
@@ -84,7 +85,7 @@ export default async function ArticlesPage({ searchParams }: { searchParams: any
 
   const articles = await getArticles(subcategoryFilter, tagFilter);
 
-  // Determine the subtitle based on active filter
+  // The line above the grid names the current view
   let subtitle = 'All Articles';
   if (tagFilter) {
     subtitle = tagFilter.charAt(0).toUpperCase() + tagFilter.slice(1);
@@ -94,7 +95,7 @@ export default async function ArticlesPage({ searchParams }: { searchParams: any
       : subcategoryFilter.charAt(0).toUpperCase() + subcategoryFilter.slice(1);
   }
 
-  // Pill definitions
+  // Filter links shown in the hero
   const pills = [
     { label: 'All', href: '/articles', value: null },
     { label: 'Grapes', href: '/articles?subcategory=grapes', value: 'grapes' },
@@ -110,59 +111,65 @@ export default async function ArticlesPage({ searchParams }: { searchParams: any
   return (
     <>
       <Header />
-      <div className={styles.container}>
-        <div className={styles.content}>
+      <main className={styles.main}>
+        {/* HERO: label, the page's h1, a short description, and the filter links */}
+        <PageHero
+          label="Articles"
+          title="Article Collection"
+          description="Comprehensive wine education articles covering grape varieties, wine regions, producers, and tasting techniques."
+        >
+          <nav className={styles.pillRow} aria-label="Article categories">
+            {pills.map((pill) => {
+              const isActive = activePill === pill.value;
+              return (
+                <Link
+                  key={pill.label}
+                  href={pill.href}
+                  className={isActive ? `${styles.pill} ${styles.pillActive}` : styles.pill}
+                  aria-current={isActive ? 'page' : undefined}
+                >
+                  {pill.label}
+                </Link>
+              );
+            })}
+          </nav>
+        </PageHero>
 
-          {/* PAGE TITLE — Always "Article Collection" */}
-          <h1 className={styles.heading}>Article Collection</h1>
+        <div className={styles.container}>
+          <div className={styles.content}>
 
-          {/* SUBTITLE — Dynamic based on filter */}
-          <p className={styles.subtitle}>{subtitle}</p>
+            {/* CURRENT VIEW: the filter in use, plus the tag count and clear link on tag views */}
+            <div className={styles.viewBar}>
+              <p className={styles.subtitle}>{subtitle}</p>
 
-          {/* PILL SELECTORS — Subcategory filters */}
-          <div className={styles.pillRow}>
-            {pills.map((pill) => (
-              <Link
-                key={pill.label}
-                href={pill.href}
-                className={
-                  activePill === pill.value
-                    ? `${styles.pill} ${styles.pillActive}`
-                    : styles.pill
-                }
-              >
-                {pill.label}
-              </Link>
-            ))}
-          </div>
+              {tagFilter && (
+                <div className={styles.tagFilterInfo}>
+                  <p className={styles.resultCount}>
+                    {articles.length} {articles.length === 1 ? 'article' : 'articles'} tagged "{tagFilter}"
+                  </p>
+                  <Link href="/articles" className={styles.clearFilter}>
+                    Clear Filter
+                  </Link>
+                </div>
+              )}
+            </div>
 
-          {/* TAG CLEAR — Shows only when filtering by tag */}
-          {tagFilter && (
-            <div className={styles.tagFilterInfo}>
-              <p className={styles.resultCount}>
-                {articles.length} {articles.length === 1 ? 'article' : 'articles'} tagged "{tagFilter}"
+            {/* ARTICLES GRID */}
+            {articles.length > 0 ? (
+              <div className={styles.articleGrid}>
+                {articles.map((article: any) => (
+                  <ArticleCard key={article._id} article={article} />
+                ))}
+              </div>
+            ) : (
+              <p className={styles.noResults}>
+                No articles found{tagFilter && ` tagged "${tagFilter}"`}
+                {subcategoryFilter && !tagFilter && ` in ${subtitle}`}
               </p>
-              <Link href="/articles" className={styles.clearFilter}>
-                Clear Filter
-              </Link>
-            </div>
-          )}
-
-          {/* ARTICLES GRID */}
-          {articles.length > 0 ? (
-            <div className={styles.articleGrid}>
-              {articles.map((article: any) => (
-                <ArticleCard key={article._id} article={article} />
-              ))}
-            </div>
-          ) : (
-            <p className={styles.noResults}>
-              No articles found{tagFilter && ` tagged "${tagFilter}"`}
-              {subcategoryFilter && !tagFilter && ` in ${subtitle}`}
-            </p>
-          )}
+            )}
+          </div>
         </div>
-      </div>
+      </main>
       <Footer />
     </>
   );
