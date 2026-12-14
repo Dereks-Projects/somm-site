@@ -37,7 +37,6 @@ const SOCIAL_IMAGE = '/ss-social-card.png';
 const IMAGES = {
   portrait: '/images/about/derek-engles-portrait.jpg',
   whiteboard: '/images/about/derek-engles-whiteboard.jpg',
-  desk: '/images/about/derek-engles-desk.jpg',
 };
 
 export const metadata = {
@@ -287,15 +286,11 @@ export default function AboutPage() {
             <div className={styles.storyBody}>
               <p className={styles.storyLead}>
                 I spent more than twenty years on restaurant floors, many of them in Las Vegas,
-                where a guest’s question about a bottle could come at any moment and the answer
+                where a guest’s question about a unique bottle could come at any moment... and the answer
                 had to be right.
               </p>
               <p className={styles.bodyText}>
-                Earning my Advanced certification from the Court of Master Sommeliers showed me
-                what great wine education looks like. Years of training service teams showed me
-                how few people ever get access to it. The best material was locked behind
-                expensive programs, scattered across dozens of sources, or hidden behind a
-                signup form.
+                Earning my Advanced certification from the Court of Master Sommeliers, then completing business programs at Harvard Business School and the Wharton School, showed me what great education looks like. Years of training service teams showed me how few people ever get access to it. The best material was locked behind expensive programs, scattered across dozens of sources, or hidden behind a signup form.
               </p>
               <p className={styles.bodyText}>
                 So I built the resource I wanted when I started: clear, accurate, and free.
@@ -315,14 +310,12 @@ export default function AboutPage() {
 
         {/* Process */}
         <section className={styles.process} aria-labelledby="process-title">
-          <div className={`${styles.container} ${styles.processStack}`}>
-            <div className={styles.processHeader}>
-              <div className={styles.processHeading}>
-                <p className={styles.eyebrow}>The process</p>
-                <h2 id="process-title" className={styles.sectionTitle}>
-                  Refined through countless hours of study. Delivered with the best technology.
-                </h2>
-              </div>
+          <div className={`${styles.container} ${styles.processGrid}`}>
+            <div className={styles.processContent}>
+              <p className={styles.eyebrow}>The process</p>
+              <h2 id="process-title" className={styles.sectionTitle}>
+                Refined through countless hours of study. Delivered with the best technology.
+              </h2>
               <p className={styles.processText}>
                 Every lesson begins with hours of research into the regions, grapes, and history
                 that matter at the table. I map each one out by hand, then deliver it on a fast,
@@ -330,30 +323,16 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className={styles.gallery}>
-              <figure className={styles.galleryItem}>
-                <Image
-                  src={IMAGES.whiteboard}
-                  alt="Derek Engles mapping a Somm.Site course on a whiteboard"
-                  width={1080}
-                  height={1080}
-                  sizes="(min-width: 1240px) 600px, (min-width: 768px) 50vw, 100vw"
-                  className={styles.galleryImage}
-                />
-                <figcaption className={styles.galleryCaption}>01 · Mapping a course by hand</figcaption>
-              </figure>
-              <figure className={`${styles.galleryItem} ${styles.galleryItemOffset}`}>
-                <Image
-                  src={IMAGES.desk}
-                  alt="Derek Engles building Somm.Site at his desk"
-                  width={1080}
-                  height={1080}
-                  sizes="(min-width: 1240px) 600px, (min-width: 768px) 50vw, 100vw"
-                  className={styles.galleryImage}
-                />
-                <figcaption className={styles.galleryCaption}>02 · Building the platform</figcaption>
-              </figure>
-            </div>
+            <figure className={styles.processFigure}>
+              <Image
+                src={IMAGES.whiteboard}
+                alt="Derek Engles mapping a Somm.Site course on a whiteboard"
+                width={1080}
+                height={1080}
+                sizes="(min-width: 1240px) 520px, (min-width: 1024px) 41vw, (min-width: 768px) 560px, 100vw"
+                className={styles.processImage}
+              />
+            </figure>
           </div>
         </section>
 
